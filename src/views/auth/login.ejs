@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <%- include('../partials/head', { title }) %>
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-card auth-card--selection" aria-labelledby="login-title">
+      <div class="auth-brand">
+        <span class="auth-brand__mark" aria-hidden="true">
+          <img src="/img/pecsync-logo-mark.png" alt="">
+        </span>
+        <span class="auth-brand__name">Pec<span>Sync</span></span>
+      </div>
+
+      <header class="auth-selection-header">
+        <h1 id="login-title">Bem-vindo ao PecSync</h1>
+        <p>Selecione seu perfil para continuar</p>
+      </header>
+
+      <div class="auth-access-frame" role="group" aria-label="Perfis de acesso">
+        <button class="auth-access-option auth-access-option--selected" type="button" data-access-choice data-href="/login/capataz?perfil=capataz" aria-pressed="true">
+          <span class="auth-access-option__check" aria-hidden="true"></span>
+          <span class="auth-access-option__icon auth-access-option__icon--field" aria-hidden="true"></span>
+          <span class="auth-access-option__copy">
+            <strong>Operação de Campo</strong>
+            <span>Capataz e Infraestrutura</span>
+          </span>
+        </button>
+
+        <button class="auth-access-option" type="button" data-access-choice data-href="/login/admin?perfil=supervisor" aria-pressed="false">
+          <span class="auth-access-option__check" aria-hidden="true"></span>
+          <span class="auth-access-option__icon auth-access-option__icon--manager" aria-hidden="true"></span>
+          <span class="auth-access-option__copy">
+            <strong>Gestão e Supervisão</strong>
+            <span>Supervisor e Gerente</span>
+          </span>
+        </button>
+      </div>
+
+      <a class="button button--dark auth-continue" href="/login/capataz?perfil=capataz" data-access-continue>Continuar</a>
+    </section>
+
+    <aside class="auth-help" data-help-faq>
+      <button class="auth-help__trigger" type="button" aria-expanded="false" aria-controls="auth-help-panel" data-help-trigger>
+        <span class="auth-help__trigger-icon" aria-hidden="true"></span>
+        <span>Perguntas frequentes</span>
+      </button>
+
+      <section class="auth-help__panel" id="auth-help-panel" aria-label="Perguntas frequentes do PecSync" hidden>
+        <header class="auth-help__header">
+          <div>
+            <strong>Perguntas frequentes</strong>
+            <span>Acesso ao PecSync</span>
+          </div>
+          <button class="auth-help__close" type="button" aria-label="Fechar" data-help-close></button>
+        </header>
+
+        <div class="auth-faq">
+          <details class="auth-faq__item">
+            <summary>Qual perfil devo selecionar?</summary>
+            <p>Selecione <strong>Operação de Campo</strong> se você é capataz ou membro da infraestrutura — você será redirecionado para a interface mobile de registro. Selecione <strong>Gestão e Supervisão</strong> se você é supervisor ou gerente da fazenda.</p>
+          </details>
+          <details class="auth-faq__item">
+            <summary>Esqueci minha senha. O que fazer?</summary>
+            <p>Entre em contato com o administrador do sistema na sua unidade. O cadastro e a redefinição de senha são feitos pelo time de TI responsável pela fazenda.</p>
+          </details>
+          <details class="auth-faq__item">
+            <summary>Por que não consigo fazer login?</summary>
+            <p>Verifique se o e-mail e a senha estão corretos e se você selecionou o perfil certo. O perfil "Gestão e Supervisão" usa credenciais diferentes do perfil de campo. Se o problema persistir, fale com seu supervisor.</p>
+          </details>
+          <details class="auth-faq__item">
+            <summary>O que é o PecSync?</summary>
+            <p>O PecSync é a plataforma de gestão operacional da BrPec Agropecuária. Permite que capatazes registrem nascimentos, óbitos e transferências no campo — inclusive offline — e que supervisores e gerentes acompanhem a operação em tempo real pelo desktop.</p>
+          </details>
+          <details class="auth-faq__item">
+            <summary>Funciona sem internet no campo?</summary>
+            <p>Sim. A interface de campo (capataz e infraestrutura) funciona offline. Os dados são salvos localmente e sincronizados quando o dispositivo volta a ter conexão disponível.</p>
+          </details>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/js/auth.js" type="module"></script>
+  <script src="/js/pwa-capataz.js" type="module"></script>
+</body>
+</html>

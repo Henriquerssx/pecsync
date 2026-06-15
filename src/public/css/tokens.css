@@ -1,0 +1,140 @@
+/*
+ * PecSync — Design Tokens
+ * Fonte única de verdade para cores, tipografia, espaçamento e profundidade.
+ * Derivado do Guia de Estilos (WAD, seção 3.4): paleta verde da marca,
+ * contraste mínimo 4,5:1 (WCAG 2.1 AA) e profundidade tonal sem sombras pesadas.
+ */
+:root {
+  /* ---------------------------------------------------------------------- */
+  /* Escala da marca (verde institucional)                                  */
+  /* ---------------------------------------------------------------------- */
+  --green-950: #0b2f20;
+  --green-900: #123225;
+  --green-800: #1a4631;
+  --green-700: #22573d;
+  --green-600: #2e7050;
+  --green-500: #34b93c; /* Verde Ação (C2) — exclusivo para CTAs e sucesso */
+  --green-100: #dff1e5;
+  --green-50: #eef8f1;
+
+  /* ---------------------------------------------------------------------- */
+  /* Tokens semânticos — cor                                                */
+  /* ---------------------------------------------------------------------- */
+  --color-brand-dark: #224736;
+  --color-brand-deep: var(--green-900);
+  --color-brand-green: var(--green-500);
+  --color-brand-soft: var(--green-50);
+  --color-brand-soft-strong: var(--green-100);
+
+  --color-text: #1c2b22;            /* Texto Principal (C3) — 13,7:1 sobre branco */
+  --color-muted: #4d6358;           /* Texto Secundário (C4) — 5,8:1 sobre branco */
+  --color-text-tertiary: #9caaa3;   /* Estados inativos (C5) */
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #c5d8cd;   /* Texto de apoio sobre verde profundo */
+
+  --color-surface: #ffffff;          /* Superfície Principal (C7) */
+  --color-surface-secondary: #f2f5f3;/* Superfície Secundária (C8) */
+  --color-surface-strong: #e4ede8;   /* Superfície de destaque (C9) */
+  --color-surface-page: #f6faf7;     /* Fundo de página */
+  --color-border: #d1ddd6;
+  --color-border-strong: #b9cac1;
+
+  /* Status semânticos (C11–C13) — usados em badges, bordas e ícones */
+  --color-success: var(--green-500);
+  --color-warning: #d97706;
+  --color-warning-strong: #92520a;
+  --color-danger: #c0392b;
+  --color-danger-strong: #962d22;
+  --color-info: #2980b9;
+  --color-info-strong: #1f6390;
+
+  /* Superfícies tonais de status (fundos de chips/banners) */
+  --color-success-soft: #e7f6e9;
+  --color-warning-soft: #fdf2e3;
+  --color-danger-soft: #fdeceb;
+  --color-info-soft: #e8f2f9;
+
+  /* ---------------------------------------------------------------------- */
+  /* Tipografia (Montserrat — Regular 400, Medium 500, SemiBold 600, Bold 700) */
+  /* ---------------------------------------------------------------------- */
+  --font-base: Montserrat, Arial, Helvetica, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* ---------------------------------------------------------------------- */
+  /* Espaçamento                                                            */
+  /* ---------------------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* ---------------------------------------------------------------------- */
+  /* Raio e profundidade                                                    */
+  /* ---------------------------------------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Sombras discretas: profundidade principal vem do contraste tonal */
+  --shadow-sm: 0 1px 2px rgb(11 47 32 / 6%), 0 4px 12px rgb(11 47 32 / 5%);
+  --shadow-md: 0 2px 4px rgb(11 47 32 / 6%), 0 12px 24px rgb(11 47 32 / 8%);
+
+  /* ---------------------------------------------------------------------- */
+  /* Acessibilidade — alvos de toque (campo, uso com luvas/sol)             */
+  /* ---------------------------------------------------------------------- */
+  --touch-target: 3rem;       /* 48px mínimo */
+  --touch-target-lg: 3.5rem;  /* 56px para ações primárias */
+}
+
+[data-theme="dark"] {
+  --color-brand-dark: #5acea6;
+  --color-brand-deep: #c8f0de;
+  --color-brand-green: #34b93c;
+  --color-brand-soft: #0d2217;
+  --color-brand-soft-strong: #122e1e;
+
+  --color-text: #e8f5ee;
+  --color-muted: #7fb89a;
+  --color-text-tertiary: #3d5a48;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #7fb89a;
+
+  --color-surface: #111f17;
+  --color-surface-secondary: #182a1f;
+  --color-surface-strong: #1f3828;
+  --color-surface-page: #0e1a13;
+  --color-border: #243d2d;
+  --color-border-strong: #2e5040;
+
+  --color-success: #34b93c;
+  --color-warning: #f59e0b;
+  --color-warning-strong: #d97706;
+  --color-danger: #f87171;
+  --color-danger-strong: #ef4444;
+  --color-info: #60a5fa;
+  --color-info-strong: #3b82f6;
+
+  --color-success-soft: #0d2b12;
+  --color-warning-soft: #2a1d06;
+  --color-danger-soft: #2b0f0f;
+  --color-info-soft: #0f1f33;
+}

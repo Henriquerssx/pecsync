@@ -1,0 +1,16 @@
+{
+  "name": "PecSync",
+  "short_name": "PecSync",
+  "description": "Registros zootécnicos em campo, com ou sem internet.",
+  "start_url": "/app/mobile/capataz",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1b5e20",
+  "background_color": "#ffffff",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

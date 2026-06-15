@@ -1,0 +1,74 @@
+<aside class="desktop-sidebar" aria-label="Navegação desktop">
+  <div class="desktop-sidebar__brand">
+    <img src="/img/pecsync-logo-mark-dark.png" alt="" class="desktop-sidebar__logo-mark" aria-hidden="true">
+    <span class="desktop-sidebar__brand-name"><span>Pec</span>Sync</span>
+  </div>
+
+  <a class="desktop-sidebar__user" href="/app/desktop/<%= interfaceRole %>/perfil" aria-label="Ir para perfil">
+    <span class="desktop-sidebar__avatar" data-user-avatar aria-hidden="true"></span>
+    <span>
+      <strong data-user-name><%= userName %></strong>
+      <small><%= interfaceRole === 'gerente' ? 'Gestão executiva' : 'Supervisão operacional' %></small>
+    </span>
+  </a>
+
+  <nav class="desktop-nav">
+    <a class="desktop-nav__link <%= activePage === 'dashboard' ? 'desktop-nav__link--active' : '' %>" href="/app/desktop/<%= interfaceRole %>">Painel</a>
+
+    <% if (interfaceRole === 'supervisor') { %>
+      <section class="desktop-nav-group desktop-nav-group--open" data-nav-group>
+        <button
+          class="desktop-nav-group__trigger"
+          type="button"
+          aria-expanded="true"
+          data-nav-group-trigger
+        >
+          Operações
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="desktop-nav-group__items" data-nav-group-items>
+          <a class="desktop-nav__link desktop-nav__link--child <%= activePage === 'tarefas' ? 'desktop-nav__link--active' : '' %>" href="/app/desktop/<%= interfaceRole %>/tarefas">Designar tarefas</a>
+        </div>
+      </section>
+    <% } %>
+
+    <section class="desktop-nav-group desktop-nav-group--open" data-nav-group>
+      <button
+        class="desktop-nav-group__trigger"
+        type="button"
+        aria-expanded="true"
+        data-nav-group-trigger
+      >
+        Dados
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="desktop-nav-group__items" data-nav-group-items>
+        <% if (interfaceRole === 'gerente') { %>
+          <a class="desktop-nav__link desktop-nav__link--child <%= activePage === 'relatorios' ? 'desktop-nav__link--active' : '' %>" href="/app/desktop/<%= interfaceRole %>/relatorios">Exportar relatórios</a>
+        <% } %>
+        <a class="desktop-nav__link desktop-nav__link--child <%= activePage === 'registros' ? 'desktop-nav__link--active' : '' %>" href="/app/desktop/<%= interfaceRole %>/registros">Histórico de registros</a>
+        <% if (interfaceRole === 'supervisor') { %>
+          <a class="desktop-nav__link desktop-nav__link--child <%= activePage === 'relatorios' ? 'desktop-nav__link--active' : '' %>" href="/app/desktop/<%= interfaceRole %>/relatorios">Relatórios</a>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="desktop-nav-group desktop-nav-group--open" data-nav-group>
+      <button
+        class="desktop-nav-group__trigger"
+        type="button"
+        aria-expanded="true"
+        data-nav-group-trigger
+      >
+        Conta
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="desktop-nav-group__items" data-nav-group-items>
+        <a class="desktop-nav__link desktop-nav__link--child <%= activePage === 'perfil' ? 'desktop-nav__link--active' : '' %>" href="/app/desktop/<%= interfaceRole %>/perfil">Perfil</a>
+        <a class="desktop-nav__link desktop-nav__link--child <%= activePage === 'ajuda' ? 'desktop-nav__link--active' : '' %>" href="/app/desktop/<%= interfaceRole %>/ajuda">Help center</a>
+      </div>
+    </section>
+  </nav>
+
+  <button class="desktop-sidebar__logout" type="button" data-logout>Sair</button>
+</aside>

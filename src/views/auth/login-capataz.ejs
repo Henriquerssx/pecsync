@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <%- include('../partials/head', { title }) %>
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-card auth-card--form" aria-labelledby="login-capataz-title">
+      <div class="auth-brand auth-brand--form">
+        <a class="auth-panel__back" href="/login">Voltar</a>
+        <span class="auth-brand__mark" aria-hidden="true">
+          <img src="/img/pecsync-logo-mark.png" alt="">
+        </span>
+        <span class="auth-brand__name">Pec<span>Sync</span></span>
+      </div>
+
+      <form class="auth-form auth-form--admin" action="/api/login" method="post" data-auth-form data-expected-role="<%= selectedProfile %>" data-submit-label="Continuar">
+        <div class="auth-login-box">
+          <nav class="auth-profile-tabs" aria-label="Perfil operacional">
+            <a class="auth-profile-tab <%= selectedProfile === 'capataz' ? 'auth-profile-tab--active' : '' %>" href="/login/capataz?perfil=capataz">Capataz</a>
+            <a class="auth-profile-tab <%= selectedProfile === 'infraestrutura' ? 'auth-profile-tab--active' : '' %>" href="/login/capataz?perfil=infraestrutura">Infraestrutura</a>
+          </nav>
+
+          <h1 id="login-capataz-title" class="auth-profile-heading"><%= selectedProfile.toUpperCase() %></h1>
+
+          <div class="auth-form__field-group" data-fields-for="capataz" <%- selectedProfile !== 'capataz' ? 'hidden' : '' %>>
+            <label class="field" for="nome">
+              <span class="field__label">Nome</span>
+              <input class="field__input" id="nome" type="text" name="nome" autocomplete="name" <%- selectedProfile === 'capataz' ? 'required' : '' %> data-field-required <%- selectedProfile === 'capataz' ? 'autofocus' : '' %>>
+            </label>
+          </div>
+
+          <div class="auth-form__field-group" data-fields-for="infraestrutura" <%- selectedProfile !== 'infraestrutura' ? 'hidden' : '' %>>
+            <label class="field" for="credencial">
+              <span class="field__label">Credencial</span>
+              <input class="field__input" id="credencial" type="text" name="credencial" autocomplete="username" <%- selectedProfile === 'infraestrutura' ? 'required' : '' %> data-field-required <%- selectedProfile === 'infraestrutura' ? 'autofocus' : '' %>>
+            </label>
+
+            <label class="field" for="senha">
+              <span class="field__label">Senha</span>
+              <input class="field__input" id="senha" type="password" name="senha" autocomplete="current-password" <%- selectedProfile === 'infraestrutura' ? 'required' : '' %> minlength="8" data-field-required>
+            </label>
+          </div>
+
+          <div class="auth-identified-role" aria-label="Estado da validação do perfil" data-role-status>
+            <span data-role-status-label>Perfil selecionado:</span>
+            <strong data-role-status-value><%= selectedProfile.toUpperCase() %></strong>
+          </div>
+
+          <p class="auth-form__message" data-auth-message aria-live="polite"></p>
+        </div>
+
+        <button class="button button--dark auth-continue" type="submit">Continuar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/auth.js" type="module"></script>
+  <script src="/js/pwa-capataz.js" type="module"></script>
+</body>
+</html>
