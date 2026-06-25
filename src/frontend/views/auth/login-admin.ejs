@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <%- include('../partials/head', { title }) %>
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-card auth-card--form" aria-labelledby="login-admin-title">
+      <div class="auth-brand auth-brand--form">
+        <a class="auth-panel__back" href="/login">Voltar</a>
+        <span class="auth-brand__mark" aria-hidden="true">
+          <img src="/img/pecsync-logo-mark.png" alt="">
+        </span>
+        <span class="auth-brand__name">Pec<span>Sync</span></span>
+      </div>
+
+      <form class="auth-form auth-form--admin" action="/api/login" method="post" data-auth-form data-expected-role="<%= selectedProfile %>" data-submit-label="Continuar">
+        <div class="auth-login-box">
+        <nav class="auth-profile-tabs" aria-label="Perfil administrativo">
+          <a class="auth-profile-tab <%= selectedProfile === 'supervisor' ? 'auth-profile-tab--active' : '' %>" href="/login/admin?perfil=supervisor">Supervisor</a>
+          <a class="auth-profile-tab <%= selectedProfile === 'gerente' ? 'auth-profile-tab--active' : '' %>" href="/login/admin?perfil=gerente">Gerente</a>
+        </nav>
+
+          <h1 id="login-admin-title" class="auth-profile-heading"><%= selectedProfile.toUpperCase() %></h1>
+
+          <label class="field" for="credencial">
+            <span class="field__label">Credencial</span>
+            <input class="field__input" id="credencial" type="text" name="credencial" autocomplete="username" required autofocus>
+          </label>
+
+          <div class="field">
+            <label class="field__label" for="senha">Senha</label>
+            <div class="field__input-wrap">
+              <input class="field__input" id="senha" type="password" name="senha" autocomplete="current-password" required minlength="8">
+              <button type="button" class="field__eye" data-toggle-password aria-label="Mostrar senha">
+                <svg data-eye-show viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg data-eye-hide viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="auth-form__message" data-auth-message aria-live="polite"></p>
+
+          <button class="button button--dark auth-continue" type="submit">Continuar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/auth.js" type="module"></script>
+</body>
+</html>

@@ -123,6 +123,10 @@ DATABASE_URL_TEST=postgresql://postgres.[PROJECT_REF]:[SENHA_DO_BANCO]@aws-1-sa-
 PORT=3000
 HOST=0.0.0.0
 NODE_ENV=development
+JWT_SECRET=troque_por_um_segredo_longo_e_aleatorio
+JWT_EXPIRES_IN=15m
+SESSION_SECRET=outro_segredo_longo_e_aleatorio
+REFRESH_EXPIRES_IN=7d
 ```
 
 Descrição das variáveis:
@@ -134,6 +138,10 @@ Descrição das variáveis:
 - `PORT`: porta HTTP da aplicação. O padrão do projeto é `3000`.
 - `HOST`: host usado pelo Fastify. O padrão do projeto é `0.0.0.0`.
 - `NODE_ENV`: ambiente de execução. Use `development` para rodar localmente e `test` para a suíte automatizada.
+- `JWT_SECRET`: chave secreta usada para assinar os tokens JWT de acesso.
+- `JWT_EXPIRES_IN`: tempo de expiração do token de acesso. O padrão sugerido é `15m`.
+- `SESSION_SECRET`: chave secreta usada para assinar o refresh token da sessão.
+- `REFRESH_EXPIRES_IN`: tempo de expiração do refresh token. O padrão sugerido é `7d`.
 
 ### 4. Executar a aplicação
 

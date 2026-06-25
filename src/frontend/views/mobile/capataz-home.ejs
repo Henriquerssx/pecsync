@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <%- include('../partials/head', { title }) %>
+  <link rel="stylesheet" href="/css/mobile.css">
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body class="mobile-page">
+  <div class="mobile-app" data-mobile-role="<%= mobileRole %>" data-active-page="<%= activePage %>">
+    <header class="mobile-topbar">
+      <a class="mobile-brand" href="/app/mobile/capataz" aria-label="Ir para o início">
+        <img src="/img/pecsync-logo-mark-dark.png" alt="">
+        <strong>Pec<span>Sync</span></strong>
+      </a>
+      <button class="mobile-network" type="button" data-network-trigger data-network-status aria-expanded="false" aria-controls="mobile-network-panel">Online</button>
+      <button class="mobile-notification-button" type="button" data-notification-trigger aria-expanded="false" aria-controls="mobile-notification-panel" aria-label="Notificações">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+        </svg>
+        <span data-notification-count>0</span>
+      </button>
+      <a class="mobile-user-avatar" href="/app/mobile/capataz/perfil" data-user-avatar aria-label="Abrir perfil"></a>
+    </header>
+    <section class="mobile-popover" id="mobile-network-panel" data-network-panel hidden>
+      <strong>Conexão ativa</strong>
+      <p data-network-description>Com sinal, seus registros e tarefas são enviados ao sistema na hora.</p>
+    </section>
+    <section class="mobile-popover mobile-popover--notifications" id="mobile-notification-panel" data-notification-panel hidden>
+      <strong>Central de avisos</strong>
+      <div data-notification-list></div>
+    </section>
+    <%# Hook estavel para o PWA exibir pendencias sem depender do layout final. %>
+    <section class="mobile-sync-banner" data-sync-status data-sync-state="online" hidden>
+      <strong data-sync-title>Sincronização em dia</strong>
+      <p data-sync-message>Todas as informações deste aparelho estão atualizadas.</p>
+      <span data-sync-count hidden>0</span>
+      <button data-sync-action type="button" hidden>Sincronizar agora</button>
+    </section>
+
+    <main class="mobile-main">
+      <% if (activePage === 'home') { %>
+        <section class="mobile-hero mobile-hero--field">
+          <div>
+            <p>Operação de campo</p>
+            <h1>Bem-vindo, <span data-user-name><%= userName %></span></h1>
+            <small>Veja suas tarefas e registre os eventos de hoje.</small>
+          </div>
+          <div class="mobile-hero__foot">
+            <a class="mobile-hero__profile-link" href="/app/mobile/capataz/perfil">Meu perfil →</a>
+          </div>
+        </section>
+
+        <section class="mobile-summary-grid" aria-label="Resumo do dia">
+          <a class="mobile-summary-card mobile-summary-card--attention mobile-summary-card--shortcut" href="/app/mobile/capataz/tarefas" aria-label="Ver tarefas pendentes">
+            <svg class="mobile-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+            </svg>
+            <strong data-capataz-count="tarefas-pendentes">--</strong>
+            <span>Para fazer</span>
+          </a>
+          <article class="mobile-summary-card">
+            <svg class="mobile-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            <strong data-capataz-count="tarefas-concluidas">--</strong>
+            <span>Concluídas</span>
+          </article>
+          <article class="mobile-summary-card">
+            <svg class="mobile-card-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <path d="m17 8-5-5-5 5M12 3v12"/>
+            </svg>
+            <strong data-capataz-count="registros">--</strong>
+            <span>Enviados</span>
+          </article>
+        </section>
+
+        <section class="mobile-section">
+          <header class="mobile-section__header">
+            <h2>Próximas tarefas</h2>
+            <a href="/app/mobile/capataz/tarefas">Ver todas</a>
+          </header>
+          <div class="mobile-list" data-mobile-list="tarefas-home"></div>
+        </section>
+
+        <section class="mobile-section">
+          <header class="mobile-section__header">
+            <h2>Registrar evento</h2>
+          </header>
+          <div class="mobile-action-grid">
+            <a class="mobile-action-card mobile-action-card--birth" href="/app/mobile/capataz/manejo?tipo=nascimento" data-record-type="nascimento">
+              <span class="mobile-action-card__icon mobile-svg-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </span>
+              <strong>Nascimento</strong>
+              <span>Registrar bezerro ou bezerra</span>
+            </a>
+            <a class="mobile-action-card mobile-action-card--loss" href="/app/mobile/capataz/manejo?tipo=obito" data-record-type="obito">
+              <span class="mobile-action-card__icon mobile-svg-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3v16M8 7h8M5 19h14"/>
+                </svg>
+              </span>
+              <strong>Morte</strong>
+              <span>Registrar perda com evidência</span>
+            </a>
+            <a class="mobile-action-card mobile-action-card--move" href="/app/mobile/capataz/manejo?tipo=transferencia" data-record-type="transferencia">
+              <span class="mobile-action-card__icon mobile-svg-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 7h11l-3-3M17 17H6l3 3"/>
+                  <path d="M18 7H7a3 3 0 0 0-3 3v1M6 17h11a3 3 0 0 0 3-3v-1"/>
+                </svg>
+              </span>
+              <strong>Transferência</strong>
+              <span>Registrar troca de área</span>
+            </a>
+          </div>
+        </section>
+
+        <a class="mobile-focus-card mobile-focus-card--link" href="/app/mobile/capataz/chamados">
+          <span class="mobile-focus-card__icon mobile-svg-icon mobile-focus-card__icon--call" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M10.3 3.7 3.7 10.3a2.4 2.4 0 0 0 0 3.4l6.6 6.6a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4l-6.6-6.6a2.4 2.4 0 0 0-3.4 0Z"/>
+              <path d="M12 8v5M12 16h.01"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Meus chamados</strong>
+            <p>Abra um problema ou acompanhe o andamento.</p>
+          </div>
+        </a>
+
+        <section class="mobile-retiro-card" aria-label="Meu retiro" data-go-perfil role="button" tabindex="0">
+          <div class="mobile-retiro-card__photo" data-retiro-photo>
+            <img src="/img/pecsync-logo-mark.png" alt="">
+          </div>
+          <div class="mobile-retiro-card__body">
+            <p>Meu retiro</p>
+            <h2 data-user-retreat>Retiro não informado</h2>
+            <span>Capataz responsável: <strong data-user-name><%= userName %></strong></span>
+          </div>
+        </section>
+
+        <button class="mobile-secondary-button mobile-logout-button" type="button" data-logout>Sair do PecSync</button>
+      <% } %>
+
+      <% if (activePage === 'manejo') { %>
+        <section class="mobile-inner-hero mobile-inner-hero--2col">
+          <span class="mobile-inner-hero__icon mobile-svg-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <div class="mobile-inner-hero__body">
+            <p>Registro de campo</p>
+            <h1>Manejo</h1>
+            <a class="mobile-inner-hero__action" href="#historico-registros">Ver histórico</a>
+          </div>
+        </section>
+        <p class="mobile-inner-subtitle">Escolha o evento e preencha os detalhes abaixo.</p>
+
+        <section class="mobile-section">
+          <header class="mobile-section__header">
+            <h2>Novo registro</h2>
+          </header>
+          <%# data-pwa-* define o contrato de interceptacao offline para o Service Worker.
+              Os campos seguem o contrato oneOf de POST /api/registros: cada tipo de evento
+              habilita somente o fieldset correspondente (fieldsets desabilitados ficam fora
+              do FormData e da validacao nativa). %>
+          <form class="mobile-form" data-record-form data-pwa-form data-pwa-resource="registros" data-pwa-endpoint="/api/registros" data-pwa-method="POST" data-pwa-client-uuid="required">
+            <fieldset class="mobile-choice-group">
+              <legend>1. O que aconteceu? <span class="mobile-required-star" aria-hidden="true">*</span></legend>
+              <button class="mobile-choice" type="button" data-record-choice="nascimento">
+                <svg class="mobile-choice__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+                <strong>Nascimento</strong>
+                <span>Novo animal</span>
+              </button>
+              <button class="mobile-choice" type="button" data-record-choice="obito">
+                <svg class="mobile-choice__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v16M8 7h8M5 19h14"/>
+                </svg>
+                <strong>Morte</strong>
+                <span>Perda no rebanho</span>
+              </button>
+              <button class="mobile-choice" type="button" data-record-choice="transferencia">
+                <svg class="mobile-choice__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 7h11l-3-3M17 17H6l3 3"/>
+                  <path d="M18 7H7a3 3 0 0 0-3 3v1M6 17h11a3 3 0 0 0 3-3v-1"/>
+                </svg>
+                <strong>Transferência</strong>
+                <span>Mudança de área</span>
+              </button>
+              <select name="tipo" required data-record-type-select aria-label="Tipo de registro">
+                <option value="" disabled selected>Escolha o tipo</option>
+                <option value="nascimento">Nascimento</option>
+                <option value="obito">Morte</option>
+                <option value="transferencia">Transferência</option>
+              </select>
+            </fieldset>
+
+            <%# O restante do formulario so aparece depois da escolha do tipo. %>
+            <fieldset class="mobile-form-rest" data-record-rest hidden disabled aria-live="polite">
+              <fieldset class="mobile-field-group" data-record-fields="nascimento" hidden disabled>
+                <legend>2. Categorias do nascimento</legend>
+                <div class="mobile-record-lines" data-record-line-list>
+                  <div class="mobile-record-line" data-record-line-item>
+                    <label>
+                      <span>Categoria <span class="mobile-required-star" aria-hidden="true">*</span></span>
+                      <select data-line-category required>
+                        <option value="" disabled selected>Escolha a categoria</option>
+                        <option value="bezerro">Bezerro (macho)</option>
+                        <option value="bezerra">Bezerra (fêmea)</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>Qtd. <span class="mobile-required-star" aria-hidden="true">*</span></span>
+                      <input type="number" min="1" inputmode="numeric" required data-line-quantity placeholder="Qtd.">
+                    </label>
+                    <button type="button" class="mobile-line-remove" data-remove-line-item hidden aria-label="Remover categoria">Remover</button>
+                  </div>
+                </div>
+                <button type="button" class="mobile-add-line-button" data-add-line-item>Adicionar categoria</button>
+              </fieldset>
+
+              <fieldset class="mobile-field-group" data-record-fields="obito" hidden disabled>
+                <legend>2. Categorias da morte</legend>
+                <div class="mobile-record-lines" data-record-line-list>
+                  <div class="mobile-record-line mobile-record-line--obito" data-record-line-item>
+                    <div class="mobile-record-line__main">
+                      <label>
+                        <span>Categoria <span class="mobile-required-star" aria-hidden="true">*</span></span>
+                        <select data-line-category required>
+                          <option value="" disabled selected>Escolha a categoria</option>
+                          <option value="bezerro 0 a 7 meses">Bezerro 0 a 7 meses</option>
+                          <option value="bezerra 0 a 7 meses">Bezerra 0 a 7 meses</option>
+                          <option value="garrote 8 a 12 meses">Garrote 8 a 12 meses</option>
+                          <option value="garrote 13 a 24 meses">Garrote 13 a 24 meses</option>
+                          <option value="novilha 8 a 12 meses">Novilha 8 a 12 meses</option>
+                          <option value="novilha 13 a 24 meses">Novilha 13 a 24 meses</option>
+                          <option value="novilha 25 a 36 meses">Novilha 25 a 36 meses</option>
+                          <option value="boi 25 a 36 meses">Boi 25 a 36 meses</option>
+                          <option value="boi acima 36 meses">Boi acima 36 meses</option>
+                          <option value="touro 25 a 36 meses">Touro 25 a 36 meses</option>
+                          <option value="touro acima 36 meses">Touro acima 36 meses</option>
+                          <option value="vaca acima 36 meses">Vaca acima 36 meses</option>
+                        </select>
+                      </label>
+                      <label>
+                        <span>Qtd. <span class="mobile-required-star" aria-hidden="true">*</span></span>
+                        <input type="number" min="1" inputmode="numeric" required data-line-quantity placeholder="Qtd.">
+                      </label>
+                      <button type="button" class="mobile-line-remove" data-remove-line-item hidden aria-label="Remover categoria">Remover</button>
+                    </div>
+                    <div class="mobile-death-picker" data-death-picker hidden>
+                      <div class="mobile-death-picker__open" data-death-picker-open>
+                        <p class="mobile-field-hint mobile-death-picker__label">Motivo da morte <span class="mobile-required-star" aria-hidden="true">*</span></p>
+                        <div class="mobile-death-reasons__grid">
+                          <button type="button" class="mobile-death-pill" data-death-reason="Acidente" aria-pressed="false">Acidente</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Atolado" aria-pressed="false">Atolado</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Cobra" aria-pressed="false">Cobra</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Def. nutricional" aria-pressed="false">Def. nutricional</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Desidratação" aria-pressed="false">Desidratação</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Doenças" aria-pressed="false">Doenças</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Fraqueza" aria-pressed="false">Fraqueza</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Hipotermia" aria-pressed="false">Hipotermia</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Intoxicação" aria-pressed="false">Intoxicação</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Morte súbita" aria-pressed="false">Morte súbita</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Onça" aria-pressed="false">Onça</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Parto" aria-pressed="false">Parto</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Raio" aria-pressed="false">Raio</button>
+                          <button type="button" class="mobile-death-pill" data-death-reason="Desconhecido" aria-pressed="false">Não sei o motivo</button>
+                        </div>
+                        <button type="button" class="mobile-death-picker__confirm" data-confirm-death-reasons disabled>Confirmar motivo</button>
+                      </div>
+                      <div class="mobile-death-picker__done" data-death-picker-done hidden>
+                        <div class="mobile-death-picker__tags" data-death-tags></div>
+                        <button type="button" class="mobile-death-picker__edit" data-edit-death-reasons>Alterar motivo</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="mobile-add-line-button" data-add-line-item hidden>+ Adicionar categoria</button>
+                <label>
+                  <span>Foto ou vídeo do ocorrido <span class="mobile-required-star" aria-hidden="true">*</span></span>
+                  <input type="file" name="evidencia" accept="image/*,video/*" capture="environment" required data-record-attachment>
+                </label>
+              </fieldset>
+
+              <fieldset class="mobile-field-group" data-record-fields="transferencia" hidden disabled>
+                <legend>2. Detalhes da transferência</legend>
+                <label>
+                  <span>Tipo de transferência <span class="mobile-required-star" aria-hidden="true">*</span></span>
+                  <select name="tipo_transferencia" required data-transfer-type-select>
+                    <option value="" disabled selected>Escolha o tipo</option>
+                    <option value="TRANSF. SAÍDA INTERNA">Saída interna</option>
+                    <option value="TRANSF. ENTRADA INTERNA">Entrada interna</option>
+                    <option value="TRANSF. SAÍDA EXTERNA">Saída externa</option>
+                    <option value="TRANSF. ENTRADA EXTERNA">Entrada externa</option>
+                    <option value="VENDA">Venda</option>
+                    <option value="COMPRAS">Compra</option>
+                    <option value="ABATE INTERNO">Abate interno</option>
+                    <option value="EVOLUÇÃO">Evolução de categoria</option>
+                    <option value="AJUSTE DE INVENTÁRIO">Ajuste de inventário</option>
+                  </select>
+                </label>
+                <div class="mobile-transfer-retreats" data-transfer-retreat-fields hidden>
+                  <label>
+                    <span>Retiro de origem</span>
+                    <select name="retiro_origem_id" data-transfer-origin-select disabled>
+                      <option value="">Selecione o retiro</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Retiro de destino</span>
+                    <select name="retiro_destino_id" data-transfer-destination-select disabled>
+                      <option value="">Selecione o retiro</option>
+                    </select>
+                  </label>
+                  <p class="mobile-field-hint" data-transfer-retreat-hint hidden>Escolha outro retiro para concluir a transferência interna.</p>
+                </div>
+                <div class="mobile-record-lines" data-record-line-list>
+                  <div class="mobile-record-line" data-record-line-item>
+                    <label>
+                      <span>Categoria <span class="mobile-required-star" aria-hidden="true">*</span></span>
+                      <select data-line-category required>
+                        <option value="" disabled selected>Escolha a categoria</option>
+                        <option value="bezerro 0 a 7 meses">Bezerro 0 a 7 meses</option>
+                        <option value="bezerra 0 a 7 meses">Bezerra 0 a 7 meses</option>
+                        <option value="garrote 8 a 12 meses">Garrote 8 a 12 meses</option>
+                        <option value="garrote 13 a 24 meses">Garrote 13 a 24 meses</option>
+                        <option value="novilha 8 a 12 meses">Novilha 8 a 12 meses</option>
+                        <option value="novilha 13 a 24 meses">Novilha 13 a 24 meses</option>
+                        <option value="novilha 25 a 36 meses">Novilha 25 a 36 meses</option>
+                        <option value="boi 25 a 36 meses">Boi 25 a 36 meses</option>
+                        <option value="boi acima 36 meses">Boi acima 36 meses</option>
+                        <option value="touro 25 a 36 meses">Touro 25 a 36 meses</option>
+                        <option value="touro acima 36 meses">Touro acima 36 meses</option>
+                        <option value="vaca acima 36 meses">Vaca acima 36 meses</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>Qtd. <span class="mobile-required-star" aria-hidden="true">*</span></span>
+                      <input type="number" min="1" inputmode="numeric" required data-line-quantity placeholder="Qtd.">
+                    </label>
+                    <button type="button" class="mobile-line-remove" data-remove-line-item hidden aria-label="Remover categoria">Remover</button>
+                  </div>
+                </div>
+                <button type="button" class="mobile-add-line-button" data-add-line-item>Adicionar categoria</button>
+                <label>
+                  <span>Como foi o transporte? <span class="mobile-required-star" aria-hidden="true">*</span></span>
+                  <select name="transporte" required>
+                    <option value="Estrada/Comitiva">Estrada / Comitiva</option>
+                    <option value="Rodoviário">Caminhão (rodoviário)</option>
+                  </select>
+                </label>
+              </fieldset>
+
+              <label>
+                <span>Observação</span>
+                <textarea name="observacoes" rows="3" data-record-notes data-record-voice-target placeholder="Fale ou escreva um detalhe que ajude a gerência."></textarea>
+              </label>
+              <%# Relato por voz: a transcrição preenche o campo "Observação" acima. %>
+              <div class="mobile-speech">
+                <button type="button" class="mobile-speech__button" data-speech-transcribe>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/>
+                  </svg>
+                  <span data-speech-transcribe-label>Falar para preencher</span>
+                </button>
+              </div>
+              <button class="mobile-primary-button" type="submit">Salvar e enviar</button>
+              <p class="mobile-form-message" data-record-message aria-live="polite"></p>
+            </fieldset>
+          </form>
+        </section>
+
+        <section class="mobile-section" id="historico-registros">
+          <header class="mobile-section__header">
+            <h2>Histórico de registros</h2>
+            <span class="mobile-section__meta" data-record-history-count>0 registros</span>
+          </header>
+          <div class="mobile-record-accordion" data-record-accordion>
+            <div class="mobile-record-accordion__block">
+              <button class="mobile-record-accordion__tab" type="button" data-accordion-tab="nascimento" aria-expanded="false">
+                <span class="mobile-record-accordion__icon mobile-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                <div class="mobile-record-accordion__info">
+                  <strong>Nascimento</strong>
+                  <span data-accordion-count="nascimento">0 registros</span>
+                </div>
+                <svg class="mobile-record-accordion__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+              <div class="mobile-record-accordion__panel" data-accordion-panel="nascimento" hidden>
+                <div class="mobile-timeline" data-record-list="nascimento"></div>
+              </div>
+            </div>
+            <div class="mobile-record-accordion__block">
+              <button class="mobile-record-accordion__tab mobile-record-accordion__tab--obito" type="button" data-accordion-tab="obito" aria-expanded="false">
+                <span class="mobile-record-accordion__icon mobile-record-accordion__icon--obito mobile-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v16M8 7h8M5 19h14"/></svg>
+                </span>
+                <div class="mobile-record-accordion__info">
+                  <strong>Morte</strong>
+                  <span data-accordion-count="obito">0 registros</span>
+                </div>
+                <svg class="mobile-record-accordion__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+              <div class="mobile-record-accordion__panel" data-accordion-panel="obito" hidden>
+                <div class="mobile-timeline" data-record-list="obito"></div>
+              </div>
+            </div>
+            <div class="mobile-record-accordion__block">
+              <button class="mobile-record-accordion__tab mobile-record-accordion__tab--transferencia" type="button" data-accordion-tab="transferencia" aria-expanded="false">
+                <span class="mobile-record-accordion__icon mobile-record-accordion__icon--transferencia mobile-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M7 7h11l-3-3M17 17H6l3 3"/>
+                    <path d="M18 7H7a3 3 0 0 0-3 3v1M6 17h11a3 3 0 0 0 3-3v-1"/>
+                  </svg>
+                </span>
+                <div class="mobile-record-accordion__info">
+                  <strong>Transferência</strong>
+                  <span data-accordion-count="transferencia">0 registros</span>
+                </div>
+                <svg class="mobile-record-accordion__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+              <div class="mobile-record-accordion__panel" data-accordion-panel="transferencia" hidden>
+                <div class="mobile-timeline" data-record-list="transferencia"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <%# Detalhe do registro: aberto ao tocar em um item da timeline. %>
+        <section class="mobile-sheet" data-record-detail hidden>
+          <div class="mobile-sheet__backdrop" data-close-record-detail></div>
+          <div class="mobile-sheet__panel" role="dialog" aria-modal="true" aria-label="Detalhes do registro">
+            <span class="mobile-sheet__grabber" aria-hidden="true"></span>
+            <header class="mobile-sheet__header">
+              <h2 data-record-detail-title>Registro</h2>
+              <div class="mobile-sheet__chips" data-record-detail-chips></div>
+            </header>
+            <div class="mobile-sheet__body" data-record-detail-body></div>
+            <button type="button" class="mobile-secondary-button" data-close-record-detail>Fechar</button>
+          </div>
+        </section>
+      <% } %>
+
+      <% if (activePage === 'tarefas') { %>
+        <section class="mobile-inner-hero">
+          <span class="mobile-inner-hero__icon mobile-svg-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <div class="mobile-inner-hero__body">
+            <p>Rotina do retiro</p>
+            <h1>Tarefas</h1>
+          </div>
+        </section>
+        <p class="mobile-inner-subtitle">Veja o que fazer agora, o que está atrasado e o que já terminou.</p>
+
+        <%# As tarefas sao agrupadas pelo JS em Hoje / Atrasadas / Concluidas. %>
+        <div class="mobile-task-groups" data-mobile-list="tarefas"></div>
+
+      <% } %>
+
+      <% if (activePage === 'chamados') { %>
+        <section class="mobile-inner-hero mobile-inner-hero--2col">
+          <span class="mobile-inner-hero__icon mobile-svg-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M10.3 3.7 3.7 10.3a2.4 2.4 0 0 0 0 3.4l6.6 6.6a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4l-6.6-6.6a2.4 2.4 0 0 0-3.4 0Z"/><path d="M12 8v5M12 16h.01"/></svg>
+          </span>
+          <div class="mobile-inner-hero__body">
+            <p>Suporte operacional</p>
+            <h1>Chamados</h1>
+            <a class="mobile-inner-hero__action" href="#meus-chamados">Meus chamados</a>
+          </div>
+        </section>
+
+        <section class="mobile-section mobile-section--form" id="abrir-chamado">
+          <header class="mobile-section__header">
+            <h2>Abrir novo chamado</h2>
+          </header>
+          <form class="mobile-form" data-open-call-form data-pwa-form data-pwa-resource="chamados" data-pwa-endpoint="/api/chamados" data-pwa-method="POST" data-pwa-client-uuid="required">
+            <p class="mobile-form__intro">Relate um problema de infraestrutura para a equipe responsável.</p>
+            <label>
+              <span>Título <span class="mobile-required-star" aria-hidden="true">*</span></span>
+              <input type="text" name="titulo" required maxlength="120" placeholder="Ex.: Cerca rompida no pasto norte">
+            </label>
+            <label>
+              <span>Descrição <span class="mobile-required-star" aria-hidden="true">*</span></span>
+              <textarea name="descricao" rows="3" required placeholder="Descreva o problema de forma direta e clara"></textarea>
+            </label>
+            <label>
+              <span>Foto ou vídeo (opcional)</span>
+              <input type="file" name="anexo_chamado" accept="image/*,video/*" capture="environment" data-call-attachment>
+            </label>
+            <button class="mobile-primary-button" type="submit">Abrir chamado</button>
+            <p class="mobile-form-message" data-open-call-message aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="mobile-section" id="meus-chamados">
+          <header class="mobile-section__header">
+            <h2>Meus chamados</h2>
+            <span class="mobile-section__meta" data-call-total-count>--</span>
+          </header>
+          <div class="mobile-record-accordion" data-call-accordion>
+            <div class="mobile-record-accordion__block">
+              <button class="mobile-record-accordion__tab" type="button" data-call-accordion-tab="aberto" aria-expanded="false">
+                <span class="mobile-record-accordion__icon mobile-record-accordion__icon--call-aberto mobile-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M10.3 3.7 3.7 10.3a2.4 2.4 0 0 0 0 3.4l6.6 6.6a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4l-6.6-6.6a2.4 2.4 0 0 0-3.4 0Z"/><path d="M12 8v5M12 16h.01"/></svg>
+                </span>
+                <div class="mobile-record-accordion__info">
+                  <strong>Em aberto</strong>
+                  <span data-call-accordion-count="aberto">0 chamados</span>
+                </div>
+                <svg class="mobile-record-accordion__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="mobile-record-accordion__panel" data-call-accordion-panel="aberto" hidden>
+                <div class="mobile-list" data-call-list="aberto"></div>
+              </div>
+            </div>
+            <div class="mobile-record-accordion__block">
+              <button class="mobile-record-accordion__tab" type="button" data-call-accordion-tab="em_andamento" aria-expanded="false">
+                <span class="mobile-record-accordion__icon mobile-record-accordion__icon--call-andamento mobile-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </span>
+                <div class="mobile-record-accordion__info">
+                  <strong>Em andamento</strong>
+                  <span data-call-accordion-count="em_andamento">0 chamados</span>
+                </div>
+                <svg class="mobile-record-accordion__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="mobile-record-accordion__panel" data-call-accordion-panel="em_andamento" hidden>
+                <div class="mobile-list" data-call-list="em_andamento"></div>
+              </div>
+            </div>
+            <div class="mobile-record-accordion__block">
+              <button class="mobile-record-accordion__tab" type="button" data-call-accordion-tab="concluido" aria-expanded="false">
+                <span class="mobile-record-accordion__icon mobile-svg-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div class="mobile-record-accordion__info">
+                  <strong>Concluídos</strong>
+                  <span data-call-accordion-count="concluido">0 chamados</span>
+                </div>
+                <svg class="mobile-record-accordion__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="mobile-record-accordion__panel" data-call-accordion-panel="concluido" hidden>
+                <div class="mobile-list" data-call-list="concluido"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mobile-sheet" data-capataz-call-detail hidden>
+          <div class="mobile-sheet__backdrop" data-close-capataz-call-detail></div>
+          <div class="mobile-sheet__panel" role="dialog" aria-modal="true" aria-label="Detalhes do chamado">
+            <span class="mobile-sheet__grabber" aria-hidden="true"></span>
+            <header class="mobile-sheet__header">
+              <h2 data-capataz-call-title>Chamado</h2>
+              <div class="mobile-sheet__chips">
+                <span class="mobile-chip" data-capataz-call-status></span>
+              </div>
+            </header>
+            <div class="mobile-sheet__body">
+              <div class="mobile-sheet__block">
+                <h3>O que foi relatado</h3>
+                <p data-capataz-call-description></p>
+              </div>
+              <div class="mobile-sheet__row">
+                <span>Aberto em</span>
+                <strong data-capataz-call-created-at></strong>
+              </div>
+              <div class="mobile-sheet__row">
+                <span>Situação</span>
+                <strong data-capataz-call-summary></strong>
+              </div>
+              <div class="mobile-sheet__block">
+                <h3>Anexos</h3>
+                <div data-capataz-call-attachments>
+                  <p>Nenhum anexo enviado.</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="mobile-secondary-button" data-close-capataz-call-detail>Fechar</button>
+          </div>
+        </section>
+      <% } %>
+
+      <% if (activePage === 'perfil') { %>
+        <a class="mobile-back-link" href="/app/mobile/capataz">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          Início
+        </a>
+        <div class="mobile-profile-retiro-banner">
+          <div>
+            <span>Meu retiro</span>
+            <strong data-user-retreat>Retiro não informado</strong>
+          </div>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="mobile-profile-retiro-banner__icon">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <path d="M9 22V12h6v10"/>
+          </svg>
+        </div>
+        <section class="mobile-profile-card">
+          <div class="mobile-profile-card__avatar-wrap">
+            <span class="mobile-profile-card__avatar" data-user-avatar aria-hidden="true"></span>
+            <label class="mobile-profile-card__photo-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/>
+                <circle cx="12" cy="13" r="3"/>
+              </svg>
+              Alterar foto
+              <input type="file" accept="image/*" data-profile-photo-input hidden>
+            </label>
+          </div>
+          <h1 data-user-name><%= userName %></h1>
+          <p data-user-role>Capataz</p>
+          <div class="mobile-profile-info">
+            <div>
+              <span>Retiro vinculado</span>
+              <strong data-user-retreat>Retiro não informado</strong>
+            </div>
+            <div>
+              <span>Descrição do retiro</span>
+              <strong data-user-retreat-description>--</strong>
+            </div>
+            <div>
+              <span>Função</span>
+              <strong>Operação de campo e registros zootécnicos</strong>
+            </div>
+            <div>
+              <span>Status da conta</span>
+              <strong data-user-status>--</strong>
+            </div>
+            <div>
+              <span>Identificador</span>
+              <strong data-user-id>--</strong>
+            </div>
+          </div>
+          <p class="mobile-field-hint">Dados carregados da sessão atual do PecSync.</p>
+          <button class="mobile-secondary-button mobile-logout-button" type="button" data-logout>Sair do PecSync</button>
+        </section>
+
+        <section class="mobile-section">
+          <header class="mobile-section__header">
+            <h2>Ajuda rápida</h2>
+          </header>
+          <div class="mobile-faq">
+            <details>
+              <summary>Como registrar um evento de manejo?</summary>
+              <p>Acesse a aba Manejo, escolha o tipo de evento (nascimento, morte ou transferência) e preencha os campos. O registro é salvo e enviado automaticamente quando houver conexão.</p>
+            </details>
+            <details>
+              <summary>Como abrir um chamado de infraestrutura?</summary>
+              <p>Vá até a aba Chamados, preencha o título e descreva o problema. Após enviar, o time de infraestrutura será notificado e você poderá acompanhar o andamento.</p>
+            </details>
+            <details>
+              <summary>O que acontece se eu registrar sem internet?</summary>
+              <p>O registro fica salvo no aparelho e é enviado automaticamente assim que a conexão for restabelecida. A barra de sincronização avisa quando há pendências.</p>
+            </details>
+            <details>
+              <summary>Como concluir uma tarefa?</summary>
+              <p>Na aba Tarefas, toque no cartão da tarefa e use o botão "Marcar feita". Para desfazer, abra novamente e escolha "Reabrir".</p>
+            </details>
+          </div>
+        </section>
+      <% } %>
+    </main>
+
+    <section class="mobile-sheet" data-task-detail hidden>
+      <div class="mobile-sheet__backdrop" data-close-task-detail></div>
+      <div class="mobile-sheet__panel" role="dialog" aria-modal="true" aria-label="Detalhes da tarefa">
+        <span class="mobile-sheet__grabber" aria-hidden="true"></span>
+        <header class="mobile-sheet__header">
+          <h2 data-task-detail-title>Tarefa</h2>
+          <div class="mobile-sheet__chips" data-task-detail-chips></div>
+        </header>
+        <div class="mobile-sheet__body" data-task-detail-body></div>
+        <button type="button" class="mobile-secondary-button" data-close-task-detail>Fechar</button>
+      </div>
+    </section>
+
+    <%# Modal de confirmacao compartilhado (concluir/desfazer tarefa). %>
+    <div class="mobile-modal" data-confirm-modal hidden>
+      <div class="mobile-modal__backdrop" data-confirm-cancel></div>
+      <div class="mobile-modal__card" role="dialog" aria-modal="true" aria-labelledby="mobile-confirm-title">
+        <h2 id="mobile-confirm-title" data-confirm-title>Confirmar</h2>
+        <p data-confirm-text></p>
+        <div class="mobile-modal__actions">
+          <button type="button" class="mobile-secondary-button" data-confirm-cancel>Cancelar</button>
+          <button type="button" class="mobile-primary-button" data-confirm-accept>Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <%- include('../partials/mobile-bottom-nav', { activePage, mobileRole }) %>
+  </div>
+  <script src="/js/mobile-app.js" type="module"></script>
+  <!-- PWA: registra o Service Worker e gerencia a sync bar -->
+  <script src="/js/pwa-capataz.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <%- include('../partials/head', { title }) %>
+  <link rel="stylesheet" href="/css/desktop.css">
+</head>
+<body>
+  <div class="desktop-app" data-interface-role="<%= interfaceRole %>" data-active-page="<%= activePage %>">
+    <%- include('../partials/desktop-sidebar', { activePage, userName, interfaceRole }) %>
+
+    <main class="desktop-main">
+      <header class="desktop-topbar">
+        <button class="desktop-menu-btn" type="button" data-sidebar-toggle aria-label="Menu" aria-expanded="false" aria-controls="desktop-sidebar-nav">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+
+        <div class="desktop-header">
+          <p class="desktop-header__eyebrow"><%= interfaceRole === 'gerente' ? 'Gerência' : 'Supervisão' %> / Operação pecuária</p>
+          <h1 class="desktop-header__title"><%= pageTitle %></h1>
+          <p class="desktop-header__text"><%= pageDescription %></p>
+        </div>
+
+        <div class="desktop-topbar__status">
+          <a class="desktop-topbar__user" href="/app/desktop/<%= interfaceRole %>/perfil" data-user-name-topbar aria-label="Ir para perfil"></a>
+          <div class="desktop-notif-wrap">
+            <button class="desktop-notif-btn" type="button" data-notif-btn aria-label="Notificações" aria-haspopup="true" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="desktop-notif-badge" data-notif-badge hidden>0</span>
+            </button>
+            <div class="desktop-notif-panel" data-notif-panel hidden>
+              <p class="desktop-notif-empty" data-notif-empty>Nenhuma notificação</p>
+              <ul class="desktop-notif-list" data-notif-list></ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="desktop-view" data-desktop-view data-dashboard-mode="<%= interfaceRole %>">
+        <% if (activePage === 'dashboard') { %>
+          <div class="desktop-welcome-card">
+            <div class="desktop-welcome-card__text">
+              <strong>Olá, <span data-user-name-welcome><%= userName %></span></strong>
+              <span data-desktop-clock-full class="desktop-welcome-card__date"></span>
+            </div>
+          </div>
+
+          <section class="desktop-metrics desktop-metrics--<%= interfaceRole %>" aria-label="Resumo operacional">
+            <button class="summary-card summary-card--button summary-card--green" type="button" data-detail-card="operacao-principal">
+              <span class="summary-card__label"><%= interfaceRole === 'gerente' ? 'Movimentações' : 'Saldo rebanho' %></span>
+              <strong class="summary-card__value" data-metric="operacao-principal">--</strong>
+              <small class="summary-card__hint" data-metric-detail="operacao-principal">--</small>
+            </button>
+            <% if (interfaceRole !== 'gerente') { %>
+            <a class="summary-card summary-card--button summary-card--blue" href="/app/desktop/<%= interfaceRole %>/tarefas" data-detail-card="operacao-secundaria">
+              <span class="summary-card__label">Vencem hoje</span>
+              <strong class="summary-card__value" data-metric="operacao-secundaria">--</strong>
+              <small class="summary-card__hint" data-metric-detail="operacao-secundaria">--</small>
+            </a>
+            <% } %>
+            <button class="summary-card summary-card--button summary-card--red" type="button" data-detail-card="operacao-terciaria">
+              <span class="summary-card__label"><%= interfaceRole === 'gerente' ? 'Retiros ativos' : 'Mortes no mês' %></span>
+              <strong class="summary-card__value" data-metric="operacao-terciaria">--</strong>
+              <small class="summary-card__hint" data-metric-detail="operacao-terciaria">--</small>
+            </button>
+            <% if (interfaceRole === 'supervisor') { %>
+              <% } %>
+          </section>
+
+          <% if (interfaceRole === 'gerente') { %>
+            <section class="desktop-content-grid desktop-content-grid--gerente">
+              <article class="desktop-panel desktop-panel--executive-main">
+                <header class="desktop-panel__header">
+                  <div>
+                    <h2>Visão executiva</h2>
+                    <p>Indicadores e tendências do período para análise e decisão.</p>
+                  </div>
+                  <a class="desktop-export-link" href="/app/desktop/<%= interfaceRole %>/relatorios">
+                    <span class="desktop-export-link__icon" aria-hidden="true"></span>
+                    Exportar
+                  </a>
+                </header>
+                <div class="desktop-executive" data-dashboard-executive></div>
+                <div class="desktop-chart-wrap">
+                  <div class="desktop-chart-header">
+                    <span>Movimentações por mês</span>
+                    <div class="desktop-chart-legend">
+                      <span class="desktop-chart-legend__item desktop-chart-legend__item--birth">Nascimentos</span>
+                      <span class="desktop-chart-legend__item desktop-chart-legend__item--death">Óbitos</span>
+                      <span class="desktop-chart-legend__item desktop-chart-legend__item--transfer">Transferências</span>
+                    </div>
+                  </div>
+                  <div data-dashboard-chart></div>
+                </div>
+              </article>
+
+              <article class="desktop-panel">
+                <header class="desktop-panel__header">
+                  <div>
+                    <h2>Eventos recentes</h2>
+                    <p>Nascimentos, óbitos e transferências sincronizados.</p>
+                  </div>
+                  <a class="desktop-text-link" href="/app/desktop/<%= interfaceRole %>/registros">Ver histórico</a>
+                </header>
+                <div class="desktop-list" data-desktop-list="registros"></div>
+              </article>
+
+              <article class="desktop-panel">
+                <header class="desktop-panel__header">
+                  <div>
+                    <h2>Distribuição do rebanho</h2>
+                    <p>Proporção de nascimentos, óbitos e transferências no período.</p>
+                  </div>
+                </header>
+                <div class="desktop-donut-wrap" data-dashboard-donut></div>
+              </article>
+
+            </section>
+          <% } else { %>
+            <section class="desktop-content-grid desktop-content-grid--dashboard">
+              <article class="desktop-panel desktop-panel--tasks desktop-panel--tasks-main">
+                <header class="desktop-panel__header">
+                  <div>
+                    <h2>Tarefas prioritárias</h2>
+                    <div class="desktop-task-urgency" data-task-urgency hidden></div>
+                  </div>
+                  <a class="desktop-text-link" href="/app/desktop/<%= interfaceRole %>/tarefas">Ver todas</a>
+                </header>
+                <div class="desktop-list" data-desktop-list="tarefas"></div>
+              </article>
+
+              <article class="desktop-panel desktop-panel--team">
+                <header class="desktop-panel__header">
+                  <h2>Equipe de campo</h2>
+                </header>
+                <div class="desktop-active-list" data-dashboard-activity></div>
+              </article>
+
+              <article class="desktop-panel desktop-panel--events">
+                <header class="desktop-panel__header">
+                  <h2>Eventos recentes</h2>
+                  <a class="desktop-text-link" href="/app/desktop/<%= interfaceRole %>/registros">Ver histórico</a>
+                </header>
+                <div class="desktop-list" data-desktop-list="registros"></div>
+              </article>
+
+            </section>
+          <% } %>
+
+        <% } %>
+
+        <% if (activePage === 'tarefas') { %>
+          <section class="desktop-panel">
+            <header class="desktop-panel__header">
+              <div>
+                <h2>Fila de tarefas</h2>
+                <p>Atividades atribuídas aos retiros e acompanhadas por status.</p>
+              </div>
+              <div class="desktop-panel__header-actions">
+                <a class="desktop-text-link desktop-text-link--subtle" href="#capataz-progress">Ver andamento dos capatazes</a>
+                <button class="desktop-action-button desktop-action-button--add" type="button" data-open-task-form>
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>
+                  Nova tarefa
+                </button>
+              </div>
+            </header>
+
+            <form class="desktop-toolbar" data-task-filters>
+              <label>
+                <span>Busca</span>
+                <div class="desktop-toolbar-search-wrap">
+                  <svg class="desktop-toolbar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                  <input type="search" name="busca" placeholder="Buscar tarefas...">
+                </div>
+              </label>
+              <label>
+                <span>Data</span>
+                <input type="date" name="data_tarefa">
+              </label>
+              <label>
+                <span>Status</span>
+                <select name="status_tarefa">
+                  <option value="">Todos</option>
+                  <option value="pendente">Pendente</option>
+                  <option value="em_andamento">Em andamento</option>
+                  <option value="concluida">Concluída</option>
+                </select>
+              </label>
+              <label>
+                <span>Prioridade</span>
+                <select name="prioridade">
+                  <option value="">Todas</option>
+                  <option value="alta">Alta</option>
+                  <option value="media">Média</option>
+                  <option value="baixa">Baixa</option>
+                </select>
+              </label>
+              <button type="reset">Limpar</button>
+            </form>
+
+            <div class="desktop-list desktop-list--tasks" data-desktop-list="tarefas"></div>
+          </section>
+
+          <section class="desktop-panel desktop-panel--capataz-progress" id="capataz-progress" aria-label="Andamento por capataz">
+            <header class="desktop-panel__header desktop-panel__header--compact">
+              <h2>Andamento dos capatazes</h2>
+            </header>
+            <div class="desktop-capataz-grid" data-capataz-progress>
+              <p class="desktop-empty">Carregando...</p>
+            </div>
+          </section>
+
+          <section class="desktop-modal" data-task-modal hidden>
+            <div class="desktop-modal__backdrop" data-close-task-form></div>
+            <div class="desktop-modal__card" role="dialog" aria-modal="true" aria-labelledby="desktop-task-form-title">
+              <header class="desktop-modal__header">
+                <div>
+                  <span data-task-form-kicker>Designação de campo</span>
+                  <h2 id="desktop-task-form-title" data-task-form-title>Nova tarefa para capataz</h2>
+                </div>
+                <button type="button" data-close-task-form aria-label="Fechar formulário">×</button>
+              </header>
+
+              <form class="desktop-task-form" data-task-form>
+                <input type="hidden" name="task_id" data-task-id-field>
+                <label class="desktop-task-form__wide">
+                  <span>Retiro</span>
+                  <select name="retiro_id" required data-task-retiro-select>
+                    <option value="">Carregando retiros...</option>
+                  </select>
+                </label>
+
+                <label class="desktop-task-form__wide">
+                  <span>Capataz responsável</span>
+                  <select name="capataz_id" data-task-capataz-select disabled>
+                    <option value="">Selecione um retiro primeiro</option>
+                  </select>
+                </label>
+
+                <label class="desktop-task-form__wide">
+                  <span>Título</span>
+                  <input type="text" name="titulo" maxlength="200" required placeholder="Ex.: Conferir lote do retiro norte">
+                </label>
+
+                <label class="desktop-task-form__wide">
+                  <span>Descrição</span>
+                  <textarea name="descricao" rows="4" placeholder="Inclua orientação, contexto e qualquer cuidado necessário"></textarea>
+                </label>
+
+                <label>
+                  <span>Data</span>
+                  <input type="date" name="data_tarefa" required>
+                </label>
+
+                <label>
+                  <span>Prioridade</span>
+                  <select name="prioridade">
+                    <option value="media">Média</option>
+                    <option value="alta">Alta</option>
+                    <option value="baixa">Baixa</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Recorrência</span>
+                  <select name="recorrencia">
+                    <option value="unica">Única</option>
+                    <option value="diaria">Diária</option>
+                    <option value="semanal">Semanal</option>
+                    <option value="mensal">Mensal</option>
+                  </select>
+                </label>
+
+                <div class="desktop-form-message" data-task-form-message hidden></div>
+
+                <footer class="desktop-task-form__actions">
+                  <button type="button" data-close-task-form>Cancelar</button>
+                  <button type="submit" data-task-form-submit>Criar tarefa</button>
+                </footer>
+              </form>
+            </div>
+          </section>
+
+          <div class="desktop-modal" data-delete-confirm-modal hidden>
+            <div class="desktop-modal__backdrop" data-cancel-delete></div>
+            <div class="desktop-modal__card desktop-modal__card--compact" role="dialog" aria-modal="true">
+              <header class="desktop-modal__header desktop-modal__header--danger">
+                <div>
+                  <span>Atenção</span>
+                  <h2>Excluir tarefa?</h2>
+                </div>
+                <button type="button" data-cancel-delete aria-label="Cancelar">×</button>
+              </header>
+              <div class="desktop-modal__body">
+                <p data-delete-confirm-text>Esta ação não pode ser desfeita.</p>
+                <div class="desktop-modal__body-actions">
+                  <button type="button" data-cancel-delete>Cancelar</button>
+                  <button type="button" class="desktop-action-button desktop-action-button--danger" data-confirm-delete>Excluir tarefa</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (activePage === 'chamados') { %>
+          <section class="desktop-panel">
+            <header class="desktop-panel__header">
+              <div>
+                <h2>Meus chamados</h2>
+                <p>Abra e acompanhe chamados. O time de infraestrutura recebe e atende.</p>
+              </div>
+              <button class="desktop-action-button desktop-action-button--add" type="button" data-open-chamado-form>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>
+                Abrir chamado
+              </button>
+            </header>
+
+            <form class="desktop-toolbar" data-chamado-filters>
+              <label>
+                <span>Status</span>
+                <select name="status_chamado">
+                  <option value="">Todos</option>
+                  <option value="aberto">Aberto</option>
+                  <option value="em_andamento">Em andamento</option>
+                  <option value="concluido">Concluído</option>
+                </select>
+              </label>
+              <button type="reset">Limpar</button>
+            </form>
+
+            <div class="desktop-list" data-desktop-list="chamados"></div>
+          </section>
+
+          <div class="desktop-modal" data-chamado-modal hidden>
+            <div class="desktop-modal__backdrop" data-close-chamado-form></div>
+            <div class="desktop-modal__card" role="dialog" aria-modal="true" aria-labelledby="chamado-form-title">
+              <header class="desktop-modal__header">
+                <div>
+                  <span>Enviado ao time de infraestrutura</span>
+                  <h2 id="chamado-form-title">Abrir chamado de suporte</h2>
+                </div>
+                <button type="button" data-close-chamado-form aria-label="Fechar formulário">×</button>
+              </header>
+              <form class="desktop-task-form" data-chamado-form>
+                <label class="desktop-task-form__wide">
+                  <span>Retiro</span>
+                  <select name="retiro_id" required data-chamado-retiro-select>
+                    <option value="">Selecione o retiro</option>
+                  </select>
+                </label>
+                <label class="desktop-task-form__wide">
+                  <span>Título</span>
+                  <input type="text" name="titulo" required placeholder="Descreva o problema em poucas palavras">
+                </label>
+                <label class="desktop-task-form__wide">
+                  <span>Descrição</span>
+                  <textarea name="descricao" required rows="4" placeholder="Detalhe o que precisa ser resolvido, onde e quando foi identificado"></textarea>
+                </label>
+                <label>
+                  <span>Prioridade</span>
+                  <select name="prioridade">
+                    <option value="baixa">Baixa</option>
+                    <option value="media" selected>Média</option>
+                    <option value="alta">Alta</option>
+                  </select>
+                </label>
+                <div class="desktop-form-message" data-chamado-form-message hidden></div>
+                <footer class="desktop-task-form__actions">
+                  <button type="button" data-close-chamado-form>Cancelar</button>
+                  <button type="submit" class="desktop-action-button">Abrir chamado</button>
+                </footer>
+              </form>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (activePage === 'registros' || activePage === 'relatorios') { %>
+          <section class="desktop-panel">
+            <header class="desktop-panel__header">
+              <div>
+                <h2><%= activePage === 'relatorios' ? 'Relatórios de eventos' : 'Registros zootécnicos' %></h2>
+                <p>Eventos sincronizados pelas equipes de campo.</p>
+              </div>
+              <% if (activePage === 'relatorios') { %>
+                <div class="desktop-panel__export-group">
+                  <button type="button" data-export-format="csv" class="desktop-export-btn desktop-export-btn--csv">
+                    <svg viewBox="0 0 20 20" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v9M6 8l4 4 4-4M4 15h12"/></svg>
+                    CSV
+                  </button>
+                  <button type="button" data-export-format="excel" class="desktop-export-btn desktop-export-btn--excel">
+                    <svg viewBox="0 0 20 20" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 7l6 6M13 7l-6 6"/></svg>
+                    Excel
+                  </button>
+                </div>
+              <% } %>
+            </header>
+
+            <form class="desktop-toolbar" data-record-filters>
+              <label>
+                <span>Tipo</span>
+                <select name="tipo">
+                  <option value="">Todos</option>
+                  <option value="nascimento">Nascimentos</option>
+                  <option value="obito">Óbitos</option>
+                  <option value="transferencia">Transferências</option>
+                </select>
+              </label>
+              <label>
+                <span>Retiro</span>
+                <select name="retiro_id" data-retiro-select>
+                  <option value="">Todos</option>
+                </select>
+              </label>
+              <label>
+                <span>Início</span>
+                <input type="date" name="data_inicio">
+              </label>
+              <label>
+                <span>Fim</span>
+                <input type="date" name="data_fim">
+              </label>
+              <button type="reset">Limpar</button>
+            </form>
+
+            <% if (activePage === 'relatorios') { %>
+
+              <div class="desktop-report-grid">
+                <article class="summary-card">
+                  <span class="summary-card__label">Nascimentos</span>
+                  <strong class="summary-card__value" data-report-count="nascimento">--</strong>
+                </article>
+                <article class="summary-card">
+                  <span class="summary-card__label">Óbitos</span>
+                  <strong class="summary-card__value" data-report-count="obito">--</strong>
+                </article>
+                <article class="summary-card">
+                  <span class="summary-card__label">Transferências</span>
+                  <strong class="summary-card__value" data-report-count="transferencia">--</strong>
+                </article>
+              </div>
+            <% } %>
+
+            <% if (interfaceRole === 'gerente' && activePage === 'registros') { %>
+              <div class="desktop-records-distribution">
+                <div class="desktop-records-distribution__label">Distribuição do período</div>
+                <div class="desktop-donut-wrap desktop-donut-wrap--inline" data-dashboard-donut></div>
+              </div>
+            <% } %>
+
+            <div class="desktop-list" data-desktop-list="registros"></div>
+          </section>
+
+          <% if (activePage === 'relatorios') { %>
+          <div class="desktop-export-modal-wrap" data-export-modal hidden aria-modal="true" role="dialog" aria-labelledby="export-modal-title">
+            <div class="desktop-export-modal__backdrop" data-close-export-modal></div>
+            <div class="desktop-export-modal__card">
+              <header class="desktop-export-modal__header">
+                <div>
+                  <p class="desktop-export-modal__kicker">Exportar relatório</p>
+                  <h3 id="export-modal-title">Selecione o período</h3>
+                </div>
+                <button type="button" class="desktop-export-modal__close" data-close-export-modal aria-label="Fechar">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </header>
+              <div class="desktop-export-modal__body">
+                <p class="desktop-export-modal__section-label">Atalhos de período</p>
+                <div class="desktop-export-modal__shortcuts">
+                  <button type="button" class="desktop-period-btn" data-modal-period="7">7 dias</button>
+                  <button type="button" class="desktop-period-btn" data-modal-period="30">30 dias</button>
+                  <button type="button" class="desktop-period-btn" data-modal-period="180">6 meses</button>
+                  <button type="button" class="desktop-period-btn" data-modal-period="365">1 ano</button>
+                  <button type="button" class="desktop-period-btn" data-modal-period="month">Este mês</button>
+                </div>
+                <p class="desktop-export-modal__section-label" style="margin-top: 1rem">Ou escolha um intervalo</p>
+                <div class="desktop-export-modal__dates">
+                  <label class="desktop-export-modal__date-label">
+                    <span>De</span>
+                    <input type="date" data-export-modal-start>
+                  </label>
+                  <label class="desktop-export-modal__date-label">
+                    <span>Até</span>
+                    <input type="date" data-export-modal-end>
+                  </label>
+                </div>
+              </div>
+              <footer class="desktop-export-modal__footer">
+                <p class="desktop-export-modal__error" data-export-modal-error hidden></p>
+                <button type="button" class="desktop-export-modal__cancel" data-close-export-modal>Cancelar</button>
+                <button type="button" class="desktop-action-button desktop-export-modal__confirm" data-confirm-export>
+                  <svg viewBox="0 0 20 20" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v9M6 8l4 4 4-4M4 15h12"/></svg>
+                  <span data-confirm-export-label>Baixar</span>
+                </button>
+              </footer>
+            </div>
+          </div>
+          <% } %>
+        <% } %>
+
+        <% if (activePage === 'perfil') { %>
+          <section class="desktop-panel">
+            <header class="desktop-panel__header">
+              <div>
+                <h2>Perfil administrativo</h2>
+                <p>Foto, identificação e dados carregados da sessão atual.</p>
+              </div>
+            </header>
+
+            <div class="desktop-profile">
+              <div class="desktop-profile__photo">
+                <span class="desktop-profile__avatar" data-user-avatar aria-hidden="true"></span>
+                <label class="desktop-profile__photo-button">
+                  Alterar foto
+                  <input type="file" accept="image/*" data-profile-photo-input hidden>
+                </label>
+              </div>
+              <div class="desktop-profile__info">
+                <div>
+                  <span>Nome</span>
+                  <strong data-user-name><%= userName %></strong>
+                </div>
+                <div>
+                  <span>Perfil</span>
+                  <strong data-user-role><%= interfaceRole === 'gerente' ? 'Gerente' : 'Supervisor' %></strong>
+                </div>
+                <div>
+                  <span>Status</span>
+                  <strong data-user-status>Ativo</strong>
+                </div>
+                <div>
+                  <span>Identificador</span>
+                  <strong data-user-id>Carregando</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        <% } %>
+
+        <% if (activePage === 'ajuda') { %>
+          <section class="desktop-panel">
+            <header class="desktop-panel__header">
+              <div>
+                <h2>Central de ajuda</h2>
+                <p>Respostas rápidas para navegar a PecSync com segurança.</p>
+              </div>
+            </header>
+
+            <div class="desktop-help-body">
+              <% if (interfaceRole === 'supervisor') { %>
+
+                <div class="desktop-help-section">
+                  <h3>Painel</h3>
+                  <div class="desktop-help-grid">
+                    <article>
+                      <h4>O que aparece no Painel?</h4>
+                      <p>Três métricas no topo: <strong>Saldo rebanho</strong> (balanço de nascimentos e óbitos), <strong>Vencem hoje</strong> (tarefas com prazo no dia, clicável para ir direto à fila) e <strong>Mortes no mês</strong>. Abaixo: tarefas prioritárias, equipe de campo e eventos recentes sincronizados pelos capatazes.</p>
+                    </article>
+                    <article>
+                      <h4>O que são os badges nas tarefas do painel?</h4>
+                      <p>Cada tarefa pode exibir um badge colorido: <strong>Atrasada</strong> (vermelho) para prazo vencido, <strong>Hoje</strong> (laranja) para vencimento no dia e <strong>Amanhã</strong> (azul) para o dia seguinte. Tarefas sem prazo próximo não mostram badge.</p>
+                    </article>
+                    <article>
+                      <h4>Para que serve o resumo de urgência?</h4>
+                      <p>Acima da lista de tarefas no painel há chips que contam rapidamente quantas tarefas estão atrasadas, vencem hoje, amanhã e nesta semana. É uma leitura instantânea do nível de atenção necessário.</p>
+                    </article>
+                    <article>
+                      <h4>Como abrir o detalhamento de um item?</h4>
+                      <p>Clique em qualquer card de métrica, tarefa, registro ou chamado para abrir o painel lateral de detalhamento com todas as informações daquele item. Feche com o botão <strong>×</strong> ou pressione <kbd>Esc</kbd>.</p>
+                    </article>
+                    <article>
+                      <h4>Como acessar meu perfil?</h4>
+                      <p>Clique no seu nome no canto superior direito da tela ou acesse <strong>Conta → Perfil</strong> na barra lateral. Na página de perfil você pode alterar sua foto.</p>
+                    </article>
+                    <article>
+                      <h4>O que são as notificações?</h4>
+                      <p>O ícone de sino na topbar acende quando há novos registros ou quando um capataz inicia uma tarefa. Clique no sino para ver o painel de notificações e em cada item para descartá-lo.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="desktop-help-section">
+                  <h3>Designar tarefas</h3>
+                  <div class="desktop-help-grid">
+                    <article>
+                      <h4>Como criar uma tarefa?</h4>
+                      <p>Acesse <strong>Operações → Designar tarefas</strong>, clique em <strong>Nova tarefa</strong> e preencha o retiro, o capataz responsável, título, data de vencimento e prioridade. O status começa como Pendente automaticamente.</p>
+                    </article>
+                    <article>
+                      <h4>Como editar ou excluir uma tarefa?</h4>
+                      <p>Cada card ativo na fila de tarefas tem os botões <strong>Editar</strong> e <strong>Excluir</strong>. Tarefas concluídas são movidas para a seção <strong>Arquivadas</strong> no final da lista e não podem ser editadas.</p>
+                    </article>
+                    <article>
+                      <h4>Como usar os filtros da fila?</h4>
+                      <p>A barra acima da lista permite buscar por texto livre, filtrar por data de vencimento, por status (Pendente, Em andamento, Concluída) e por prioridade (Alta, Média, Baixa). Clique em <strong>Limpar</strong> para redefinir todos os filtros.</p>
+                    </article>
+                    <article>
+                      <h4>Como ver o andamento dos capatazes?</h4>
+                      <p>No topo da fila clique em <strong>Ver andamento dos capatazes</strong>. A página rola até o bloco de andamento onde cada capataz tem um card com barra de progresso, percentual de conclusão e contadores de tarefas pendentes, em andamento e atrasadas.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="desktop-help-section">
+                  <h3>Suporte</h3>
+                  <div class="desktop-help-grid">
+                    <article>
+                      <h4>Como abrir um chamado?</h4>
+                      <p>Acesse <strong>Conta → Suporte</strong>, clique em <strong>Abrir chamado</strong> e preencha o retiro, título, descrição e prioridade. O chamado é enviado imediatamente ao time de infraestrutura.</p>
+                    </article>
+                    <article>
+                      <h4>O que aparece em cada chamado?</h4>
+                      <p>Cada card exibe o título, retiro vinculado, <strong>Aberto por</strong> (seu nome), o <strong>Capataz</strong> do retiro para referência, nível de prioridade, status atual e data de abertura.</p>
+                    </article>
+                    <article>
+                      <h4>Como filtrar chamados por status?</h4>
+                      <p>Use o seletor de status acima da lista para exibir apenas chamados <strong>Abertos</strong>, <strong>Em andamento</strong> ou <strong>Concluídos</strong>. Selecione "Todos" para limpar o filtro.</p>
+                    </article>
+                    <article>
+                      <h4>Como excluir um chamado?</h4>
+                      <p>Na página de Suporte, cada card tem o botão <strong>Excluir</strong>. Só é possível excluir chamados que você mesmo abriu. A ação é irreversível e pede confirmação antes de concluir.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="desktop-help-section">
+                  <h3>Dados e registros</h3>
+                  <div class="desktop-help-grid">
+                    <article>
+                      <h4>De onde vêm os registros?</h4>
+                      <p>Os capatazes registram nascimentos, óbitos e transferências no campo pelo app mobile, inclusive sem internet. Os dados chegam sincronizados automaticamente assim que o dispositivo volta a ter conexão.</p>
+                    </article>
+                    <article>
+                      <h4>Como navegar pelo histórico?</h4>
+                      <p>Acesse <strong>Dados → Histórico de registros</strong>. Use o filtro de retiro para isolar um ponto específico da fazenda. Clique em qualquer card ou linha para abrir o detalhamento lateral completo.</p>
+                    </article>
+                    <article>
+                      <h4>Como exportar os dados?</h4>
+                      <p>Acesse <strong>Dados → Relatórios</strong>, selecione o período desejado e clique em <strong>Exportar Excel</strong> ou <strong>Exportar CSV</strong>. O arquivo é gerado com todos os registros do intervalo selecionado.</p>
+                    </article>
+                    <article>
+                      <h4>O que significa "pendente de sincronização"?</h4>
+                      <p>Registros criados offline pelo capataz aguardam conexão para chegar ao servidor. Enquanto pendentes, o chip de status aparece em amarelo no card do registro.</p>
+                    </article>
+                  </div>
+                </div>
+
+              <% } else { %>
+
+                <div class="desktop-help-section">
+                  <h3>Painel executivo</h3>
+                  <div class="desktop-help-grid">
+                    <article>
+                      <h4>O que o Painel mostra?</h4>
+                      <p>Três métricas no topo: <strong>Movimentações</strong> totais (nascimentos + óbitos + transferências), <strong>Retiros ativos</strong> cadastrados. Abaixo: o painel de visão executiva com KPIs detalhados, gráfico de barras mensal, eventos recentes e gráfico de distribuição do rebanho.</p>
+                    </article>
+                    <article>
+                      <h4>Como ler o gráfico de movimentações?</h4>
+                      <p>Barras verdes representam nascimentos, vermelhas óbitos e azuis transferências. Cada grupo de barras corresponde a um mês dos últimos 6 meses, usando os dados reais sincronizados pelos capatazes.</p>
+                    </article>
+                    <article>
+                      <h4>O que é o gráfico de distribuição?</h4>
+                      <p>O gráfico de rosca em <strong>Distribuição do rebanho</strong> mostra a proporção de cada tipo de evento no total de registros. Útil para identificar desequilíbrios entre nascimentos, óbitos e transferências.</p>
+                    </article>
+                    <article>
+                      <h4>Como abrir o detalhamento de um item?</h4>
+                      <p>Clique em qualquer card de métrica ou evento para abrir o painel lateral com detalhes completos. Feche com o botão <strong>×</strong> ou pressione <kbd>Esc</kbd>.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="desktop-help-section">
+                  <h3>Suporte</h3>
+                  <div class="desktop-help-grid">
+                    <article>
+                      <h4>Como abrir um chamado?</h4>
+                      <p>Acesse <strong>Conta → Suporte</strong>, clique em <strong>Abrir chamado</strong> e preencha o retiro, título, descrição e prioridade. O chamado é enviado imediatamente ao time de infraestrutura.</p>
+                    </article>
+                    <article>
+                      <h4>O que aparece em cada chamado?</h4>
+                      <p>Cada card exibe o título, retiro vinculado, <strong>Aberto por</strong> (seu nome), o <strong>Capataz</strong> do retiro para referência, nível de prioridade, status atual e data de abertura.</p>
+                    </article>
+                    <article>
+                      <h4>Como excluir um chamado?</h4>
+                      <p>Na página de Suporte, cada card tem o botão <strong>Excluir</strong>. Só é possível excluir chamados que você mesmo abriu. A ação é irreversível e pede confirmação antes de concluir.</p>
+                    </article>
+                    <article>
+                      <h4>Como filtrar por status?</h4>
+                      <p>Use o seletor acima da lista para ver apenas chamados <strong>Abertos</strong>, <strong>Em andamento</strong> ou <strong>Concluídos</strong>. Selecione "Todos" para remover o filtro.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="desktop-help-section">
+                  <h3>Dados e exportações</h3>
+                  <div class="desktop-help-grid">
+                    <article>
+                      <h4>Como exportar relatórios?</h4>
+                      <p>Acesse <strong>Dados → Exportar relatórios</strong>, defina o período usando o seletor de datas e clique em <strong>Exportar Excel</strong> ou <strong>Exportar CSV</strong>. O arquivo contém todos os registros zootécnicos do intervalo com metadados de retiro e status de sincronização.</p>
+                    </article>
+                    <article>
+                      <h4>Como navegar pelo histórico de registros?</h4>
+                      <p>Acesse <strong>Dados → Histórico de registros</strong>. Filtre por retiro para isolar uma área da fazenda e clique em qualquer item para abrir o detalhamento lateral completo.</p>
+                    </article>
+                    <article>
+                      <h4>O arquivo exportado é compatível com BI?</h4>
+                      <p>Sim. O Excel e o CSV têm colunas estruturadas de tipo, quantidade, data, retiro e status de sincronização, prontas para importar em Power BI, Looker Studio, Google Sheets ou Excel.</p>
+                    </article>
+                    <article>
+                      <h4>Com que frequência os dados chegam?</h4>
+                      <p>Os registros são enviados assim que o dispositivo do capataz volta a ter conexão. A interface mostra o estado de sincronização de cada registro para indicar se há pendências.</p>
+                    </article>
+                  </div>
+                </div>
+
+              <% } %>
+            </div>
+          </section>
+        <% } %>
+
+        <aside class="desktop-detail-drawer" data-detail-drawer hidden aria-live="polite">
+          <header class="desktop-detail-drawer__header">
+            <div>
+              <span data-detail-kicker>Detalhamento</span>
+              <h2 data-detail-title>Detalhes</h2>
+            </div>
+            <button type="button" data-close-detail aria-label="Fechar detalhamento">×</button>
+          </header>
+          <div class="desktop-detail-drawer__content" data-detail-content></div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/desktop-app.js" type="module"></script>
+</body>
+</html>
