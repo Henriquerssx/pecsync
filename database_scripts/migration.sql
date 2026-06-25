@@ -214,7 +214,7 @@ CREATE TABLE chamados_manutencao (
         REFERENCES retiros(id),
 
     CONSTRAINT chk_status_chamado -- RF019
-        CHECK (status_chamado IN ('aberto', 'em_andamento', 'fechado'))
+        CHECK (status_chamado IN ('aberto', 'em_andamento', 'concluido'))
 );
 
 CREATE INDEX idx_chamados_status ON chamados_manutencao(status_chamado, prioridade); -- RF017, RF023

@@ -29,6 +29,10 @@ export class TarefasService {
     return this.repository.listarTarefas(filtros);
   }
 
+  async buscarTarefaPorId(id: string): Promise<Tarefa> {
+    return this.repository.buscarTarefaPorId(id);
+  }
+
   async atualizarTarefa(id: string, payload: AtualizarTarefaPayload): Promise<Tarefa> {
     // título, se fornecido, não pode ser vazio ou somente espaços
     if (payload.titulo !== undefined && !payload.titulo.trim()) {

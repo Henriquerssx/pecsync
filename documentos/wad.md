@@ -7,8 +7,7 @@
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
-
-## Nome do Grupo
+## FiveSync
 
 #### Integrantes
 
@@ -56,7 +55,7 @@
 
 &ensp;A BrPec Agropecuária S.A. atua no setor de pecuária no estado do Mato Grosso do Sul, com suas operações organizadas em retiros que estruturam a execução das atividades de campo. Nesse modelo, a eficiência da gestão depende diretamente da qualidade do fluxo de informações entre as equipes operacionais (como capatazes nos retiros) e o escritório responsável pelo controle central das atividades.
 
-&ensp;No entanto, o modelo atual apresenta limitações relevantes, uma vez que o registro e a comunicação das informações ainda dependem de processos manuais, analógicos e pouco integrados. Atualmente, o controle diário de campo é feito por meio de anotações manuscritas em papéis, conhecidos como 'boletas físicas'. Essas boletas precisam ser transportadas até o escritório para que ocorra a redigitação dos dados em planilhas do CSV/Excel. Essa estrutura não apenas reduz de forma crítica a agilidade na consolidação dos dados, mas também compromete sua confiabilidade e rastreabilidade, gerando inconsistências frequentes de informações entre os diferentes retiros. Além disso, a rotina no campo enfrenta severas limitações de conectividade à internet, o que isola geograficamente as equipes e atrasa o envio dos relatórios. Como consequência de dados fragmentados, atrasados ou perdidos, a tomada de decisão da gerência torna-se reativa e menos baseada em informações estruturadas.
+&ensp;No entanto, o modelo atual apresenta limitações relevantes, uma vez que o registro e a comunicação das informações ainda dependem de processos manuais, analógicos e pouco integrados. Atualmente, o controle diário de campo é feito por meio de anotações manuscritas em papéis, conhecidos como "boletas físicas". Essas boletas precisam ser transportadas até o escritório para que ocorra a redigitação dos dados em planilhas do CSV/Excel. Essa estrutura não apenas reduz de forma crítica a agilidade na consolidação dos dados, mas também compromete sua confiabilidade e rastreabilidade, gerando inconsistências frequentes de informações entre os diferentes retiros. Além disso, a rotina no campo enfrenta severas limitações de conectividade à internet, o que isola geograficamente as equipes e atrasa o envio dos relatórios. Como consequência de dados fragmentados, atrasados ou perdidos, a tomada de decisão da gerência torna-se reativa e menos baseada em informações estruturadas.
 
 &ensp;Diante desse contexto, propõe-se o desenvolvimento da PecSync, uma aplicação web voltada à centralização e organização das informações operacionais da BrPec. A solução é concebida a partir das condições reais da operação, considerando a dinâmica de trabalho severa no campo e a necessidade de integração entre os diferentes níveis hierárquicos. Para mitigar o problema de isolamento digital, a aplicação traz como requisito técnico central o funcionamento offline, permitindo que o capataz registre nascimentos, mortes e transferências mesmo sem sinal de internet, realizando a sincronização dos dados de forma automática assim que uma conexão for estabelecida.
 
@@ -134,7 +133,7 @@
 
 #### Oportunidades (Ambiente externo)
 
-&ensp;O contexto atual de expansão da **Pecuária 4.0** abre uma oportunidade estratégica para a BrPec avançar em uma transformação digital.<sup>[1](#ref1)</sup> A implementação da **aplicação web com funcionamento offline** pode eliminar os gargalos analógicos identificados. A rastreabilidade abrangendo nascimentos, óbitos e transferências surge como oportunidade de valorização, além de garantir conformidade com exigências zootécnicas crescentes. A consolidação dos dados em formatos para ferramentas de **Business Intelligence (BI)** potencializa a qualidade das análises gerenciais e as decisões. Adicionalmente, embora a projeção global indique um aumento de **14% na demanda por proteína animal até 2033** <sup>[20](#ref20)</sup>, o impacto tático imediato dessa macro-tendência reflete-se no plano de expansão de curto e médio prazo da BrPec para uma área com capacidade de até **3.500 cabeças de gado**.Essa ampliação física do rebanho gera uma oportunidade direta para a PecSync, que atuará como a infraestrutura tecnológica escalável indispensável para absorver o novo volume de dados gerados, garantindo que o crescimento projetado da fazenda ocorra sem que a retaguarda operacional colapse sob o modelo ineficiente de boletas de papel.
+&ensp;O contexto atual de expansão da **Pecuária 4.0** abre uma oportunidade estratégica para a BrPec avançar em uma transformação digital.<sup>[1](#ref1)</sup><sup>[37](#ref37)</sup> A implementação da **aplicação web com funcionamento offline** pode eliminar os gargalos analógicos identificados. A rastreabilidade abrangendo nascimentos, óbitos e transferências surge como oportunidade de valorização, além de garantir conformidade com exigências zootécnicas crescentes. A consolidação dos dados em formatos para ferramentas de **Business Intelligence (BI)** potencializa a qualidade das análises gerenciais e as decisões. Adicionalmente, embora a projeção global indique um aumento de **14% na demanda por proteína animal até 2033** <sup>[20](#ref20)</sup>, o impacto tático imediato dessa macro-tendência reflete-se no plano de expansão de curto e médio prazo da BrPec para uma área com capacidade de até **3.500 cabeças de gado**.Essa ampliação física do rebanho gera uma oportunidade direta para a PecSync, que atuará como a infraestrutura tecnológica escalável indispensável para absorver o novo volume de dados gerados, garantindo que o crescimento projetado da fazenda ocorra sem que a retaguarda operacional colapse sob o modelo ineficiente de boletas de papel.
 
 #### Ameaças (Ambiente externo)
 
@@ -191,7 +190,7 @@
 
 #### f) Critério de sucesso e como será avaliado 
 
-&ensp;O desempenho da PecSync será avaliado quantitativamente em três dimensões. Na dimensão operacional, mensura-se a eficiência no campo e a adoção, estabelecendo a meta de preenchimento de um registro zootécnico pelo capataz em até 90 segundos, visando mitigar barreiras de letramento digital, além de alcançar uma taxa de adoção mínima de 90% das rotinas digitais no primeiro mês. Na dimensão informacional, avalia-se a integridade do sistema offline e a velocidade de rede, exigindo 100% de persistência estável dos dados locais e um tempo máximo de sincronização em segundo plano de 5 segundos após o reestabelecimento da conexão via Starlink.
+&ensp;O desempenho da PecSync será avaliado quantitativamente em três dimensões. Na dimensão operacional, mensura-se a eficiência no campo e a adoção, estabelecendo a meta de preenchimento de um registro zootécnico pelo capataz em até 90 segundos, visando mitigar barreiras de letramento digital, além de alcançar uma taxa de adoção mínima de 90% das rotinas digitais no primeiro mês. Na dimensão informacional, avalia-se a integridade do sistema offline e a velocidade de rede, exigindo 100% de persistência estável dos dados locais e um tempo máximo de sincronização em segundo plano de 5 segundos após o restabelecimento da conexão via Starlink.
 
 &ensp;Na dimensão gerencial, analisa-se o impacto na tomada de decisão através da redução de no mínimo 90% nas inconsistências informacionais e erros de transcrição em relação às antigas boletas de papel. O sucesso nesta esfera será validado pelo tempo de resposta da retaguarda administrativa, que deverá processar e exportar relatórios gerenciais estruturados em formatos CSV/Excel em até 3 segundos, eliminando gargalos operacionais e fornecendo suporte ágil para o planejamento do rebanho.
 
@@ -411,7 +410,7 @@
 
 &ensp;Personas são arquétipos fictícios desenvolvidos para representar usuários reais, permitindo a compreensão de suas dores, necessidades, expectativas e motivações. No desenvolvimento web, tais perfis são fundamentais para o entendimento profundo do problema e para a construção de empatia com o público-alvo, os clientes ideais da proposta. 
 
-&ensp;Para o projeto da BrPec, adotou-se o método de 'Protopersonas', que consiste em um “conjunto de informações que mostram, segundo a opinião da equipe, como o usuário de um determinado produto seria”.<sup>[4](#ref4)</sup> Sendo assim, os perfis foram construídos com base na visão técnica da equipe, servindo de alicerce para a elaboração do mapa de empatia. Conforme Gibbons, essa visualização do mapa de empatia é essencial para articular o conhecimento sobre os usuários no contexto empresarial.<sup>[14](#ref14)</sup>
+&ensp;Para o projeto da BrPec, adotou-se o método de 'Protopersonas', que consiste em um “conjunto de informações que mostram, segundo a opinião da equipe, como o usuário de um determinado produto seria”.<sup>[4](#ref4)</sup> Sendo assim, os perfis foram construídos com base na visão técnica da equipe, servindo de alicerce para a elaboração do mapa de empatia.<sup>[16](#ref16)</sup> Conforme Gibbons, essa visualização do mapa de empatia é essencial para articular o conhecimento sobre os usuários no contexto empresarial.<sup>[14](#ref14)</sup>
 
 &ensp;Diante disso, definiram-se quatro nichos principais: Capatazes, Supervisores, Gerentes e Time de Infraestrutura. A escolha desses perfis justifica-se pela arquitetura da solução, que visa resolver a fragmentação no fluxo de dados operacionais. Dessa forma, cada grupo terá acesso a uma interface específica, projetada para atender suas necessidades distintas. Essa estratégia garante a cobertura integral do projeto, desde a operação direta até a gestão estratégica, abrangendo todo o ecossistema da BrPec.
 
@@ -553,7 +552,7 @@
 
 #### Necessidades
 
-&ensp;Antônio necessita de uma aplicação web com interface extremamente ágil para a confirmação de tarefas, utilizando uma linguagem objetiva e permitindo o registo visual rápido do que foi feito. É essencial que a ferramenta garanta uma conexão direta com a sede para sinalização de problemas em tempo real. 
+&ensp;Antônio necessita de uma aplicação web com interface extremamente ágil para a confirmação de tarefas, utilizando uma linguagem objetiva e permitindo o registro visual rápido do que foi feito. É essencial que a ferramenta garanta uma conexão direta com a sede para sinalização de problemas em tempo real. 
 
 #### Motivações
 
@@ -971,6 +970,7 @@ Critério de aceite 7 | CR7: Dado que ocorre falha ao carregar os dados do Dashb
 <br>
 
 # <a name="c3"></a>3. Projeto da Aplicação Web 
+
 ## 3.1. Requisitos do Sistema 
 
 &ensp;Esta seção apresenta os requisitos do sistema da PecSync, traduzindo em especificações verificáveis as necessidades operacionais identificadas no contexto da BrPec Agropecuária S.A. Os requisitos derivam diretamente do diagnóstico realizado nas seções anteriores, das dores mapeadas nas personas, das restrições de conectividade dos retiros e do fluxo informacional fragmentado que a solução se propõe a reestruturar  e estabelecem a base técnica para o desenvolvimento, a validação e a evolução do sistema ao longo das sprints.
@@ -1004,7 +1004,7 @@ Critério de aceite 7 | CR7: Dado que ocorre falha ao carregar os dados do Dashb
 | RF016 | O sistema deve permitir que sejam anexados arquivos complementares (imagens ou vídeos) ao abrir um chamado (ticket).       | Média      | Implementado    | RN18 |
 | RF017 | O sistema deve permitir que um membro identificado do Time de Infraestrutura visualize todos os chamados de manutenção abertos e direcionados ao seu time.       | Média      | Implementado    |  RN10 |
 | RF018 | O sistema deve permitir que um membro identificado do Time de Infraestrutura visualize os detalhes de um ticket, incluindo título, descrição, retiro, solicitante e data de abertura.       | Média      | Implementado    | RN10 |
-| RF019 | O sistema deve permitir que um membro identificado do Time de Infraestrutura altere o status de um chamado para "Em andamento" ou "Concluído".       | Média      | Implementado    |   RN10
+| RF019 | O sistema deve permitir que um membro identificado do Time de Infraestrutura altere o status de um chamado para "Em andamento" ou "Concluído".       | Média      | Implementado    |   RN10 |
 | RF020 | O sistema deve permitir que um usuário autenticado encerre sua sessão na plataforma.       | Baixa      | Implementado    | RN17 |
 | RF021 | O sistema deve permitir que Supervisor ou Gerente autenticado visualize o histórico consolidado de registros digitais para fins de acompanhamento e auditoria.       | Baixa      | Implementado    | RN07, RN11 |
 | RF022 | O sistema deve permitir que um membro identificado do Time de Infraestrutura atribua um nível de prioridade (baixa, média ou alta) a um chamado recebido.       | Baixa      | Implementado    |  RN10 |
@@ -1181,7 +1181,7 @@ Critério de aceite 7 | CR7: Dado que ocorre falha ao carregar os dados do Dashb
 | RF005 | RN05 | `/api/tarefas` | GET |
 | RF006 | RN06, RN08, RN13, RN14, RN15, RN19, RN20 | `/api/registros/:id` | PUT |
 | RF006 | RN19, RN20 | `/api/registros/:id` | DELETE |
-| RF008 | RN11, RN12 | `/api/registros/exportacao` | GET
+| RF008 | RN11, RN12 | `/api/registros/exportacao` | GET |
 | RF009 | RN05 | `/api/tarefas` | GET |
 | RF010 | RN06, RN08, RN13, RN14, RN15 | `/api/registros` | POST |
 | RF011 | RN05 | `/api/tarefas` | GET |
@@ -1207,7 +1207,7 @@ Critério de aceite 7 | CR7: Dado que ocorre falha ao carregar os dados do Dashb
 
 &ensp;Para atender a essa necessidade, a aplicação adota uma arquitetura em camadas baseada no padrão `Controller–Service–Repository`, responsável por estruturar o fluxo interno de processamento e separar responsabilidades entre entrada de requisições, execução de regras de negócio e persistência dos dados. Essa organização se fundamenta nos princípios de separação de responsabilidades e desacoplamento entre componentes discutidos por Fowler <sup>[23](#ref23)</sup>, favorecendo manutenção, rastreabilidade técnica e evolução estrutural da aplicação ao evitar concentração indevida de responsabilidades em um mesmo ponto do sistema.
 
-&ensp;Como referência conceitual, a organização do sistema parte dos princípios do padrão `MVC (Model–View–Controller)`, amplamente utilizado no desenvolvimento web para separar interface, controle e representação dos dados. Entretanto, devido à necessidade de estruturar explicitamente o processamento do backend e centralizar regras do domínio pecuário, a PecSync adota uma especialização dessa abordagem por meio do padrão `Controller–Service–Repository`. Nesse modelo, os Controllers recebem requisições provenientes da interface web/mobile, os Services executam regras de negócio e coordenam fluxos operacionais, os Repositories encapsulam a persistência dos dados e os Models representam as entidades compartilhadas entre as camadas.
+&ensp;Como referência conceitual, a organização do sistema parte dos princípios do padrão `MVC (Model–View–Controller)`, amplamente utilizado no desenvolvimento web para separar interface, controle e representação dos dados.<sup>[26](#ref26)</sup> Entretanto, devido à necessidade de estruturar explicitamente o processamento do backend e centralizar regras do domínio pecuário, a PecSync adota uma especialização dessa abordagem por meio do padrão `Controller–Service–Repository`. Nesse modelo, os Controllers recebem requisições provenientes da interface web/mobile, os Services executam regras de negócio e coordenam fluxos operacionais, os Repositories encapsulam a persistência dos dados e os Models representam as entidades compartilhadas entre as camadas.
 
 #### 3.2.1.1. Organização do Fluxo Arquitetural
 
@@ -1633,7 +1633,7 @@ O chamado permanece registrado com prioridade e status atualizados, preservando 
 
 ### Considerações finais
 
-&ensp; Considerando o caráter iterativo do desenvolvimento, esses casos de uso serão progressivamente refinados ao longo das próximas sprints, à medida que novas informações forem obtidas e decisões arquiteturais forem consolidadas.
+&ensp; Os casos de uso apresentados foram refinados ao longo do desenvolvimento, incorporando decisões arquiteturais consolidadas e informações obtidas nas validações com o parceiro. O conjunto resultante representa a especificação funcional que orientou a implementação e os testes do sistema.
 
 
 
@@ -1775,16 +1775,7 @@ O chamado permanece registrado com prioridade e status atualizados, preservando 
 
 &ensp; Em suma, a modelagem dos fluxos de sequência consolida a visão técnica necessária para suportar as operações críticas do sistema, como o manejo zootécnico, a consulta e exportação de dados consolidados e a gestão de chamados. A integração explícita entre as Regras de Negócio (RN) e os Requisitos Não Funcionais (RNF) nos diagramas garante que o sistema final será resiliente a falhas de conectividade e seguro quanto ao acesso aos dados. Portanto, estes artefatos servem como o elo final de rastreabilidade, assegurando que cada interação do usuário resulte em um processo computacional lógico, otimizado e totalmente alinhado aos objetivos estratégicos do projeto.
 
-
-### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
-
-*Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções).*
-
-### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
-
-*Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP.*
-
-### 3.2.7. Padrões de Projeto Aplicados
+### 3.2.5. Padrões de Projeto Aplicados
 
 &ensp; Durante o desenvolvimento do backend da aplicação, alguns padrões de projeto foram adotados para solucionar problemas reais identificados na organização e evolução do sistema. A utilização desses padrões não ocorreu apenas como aplicação teórica, mas surgiu da necessidade de melhorar a separação de responsabilidades, reduzir o acoplamento entre componentes e facilitar a manutenção do código.
 
@@ -1816,7 +1807,7 @@ O chamado permanece registrado com prioridade e status atualizados, preservando 
   <sup>Fonte: Próprios autores (2026).</sup>
 </div> 
 
-#### 3.2.7.1 Repository Pattern
+#### 3.2.5.1 Repository Pattern
 
 &ensp; O Repository Pattern é um padrão arquitetural utilizado para abstrair e centralizar o acesso aos dados da aplicação. Contribui para o isolamento entre a camada de acesso a dados (DAL) e a camada de regras de negócio da aplicação, promovendo uma separação lógica entre responsabilidades. Esse padrão é amplamente utilizado em aplicações backend devido à necessidade de desacoplar a persistência de dados das demais camadas do sistema.
 
@@ -1945,7 +1936,7 @@ export class RegistrosService {
   <sup>Fonte: Próprios autores (2026).</sup>
 </div>
 
-#### 3.2.7.2 Singleton Pattern
+#### 3.2.5.2 Singleton Pattern
 
 O Singleton Pattern pertence à categoria de padrões criacionais e tem como principal objetivo garantir que uma classe possua apenas uma única instância durante a execução da aplicação, além de disponibilizar um ponto de acesso global para essa instância.
 
@@ -1977,7 +1968,7 @@ Dessa forma, todos os módulos da aplicação utilizam o mesmo pool de conexão 
 |S — Single Responsibility Principle |	O módulo responsável pela conexão possui apenas a responsabilidade de gerenciar o pool de conexão PostgreSQL compartilhado.|
 |D — Dependency Inversion Principle	| Os módulos da aplicação importam o pool exportado por connection.ts sem conhecer os detalhes de sua criação. Nenhum módulo chama `new Pool()` diretamente, todos dependem da abstração disponibilizada pelo módulo de conexão.|
 
-#### 3.2.7.3 Service Layer
+#### 3.2.5.3 Service Layer
 
 &ensp; O Service Layer é um padrão arquitetural responsável por centralizar as regras de negócio da aplicação. Ele encapsula as regras de negócio e fornece uma interface para que diferentes partes do sistema possam interagir de forma organizada e eficiente. 
 
@@ -2041,7 +2032,7 @@ export class RegistrosController {
 </div>
 
 
-#### 3.2.7.4 Impacto dos padrões na testabilidade
+#### 3.2.5.4 Impacto dos padrões na testabilidade
 
 &ensp; A adoção dos padrões arquiteturais e dos princípios SOLID não visou apenas a organização estrutural, mas foi o fator determinante para viabilizar a testabilidade do backend. A separação clara em camadas permitiu a implementação de uma suíte de testes automatizados de integração e de ponta a ponta (E2E) utilizando o framework Jest e a biblioteca Supertest. A viabilidade e a eficiência destas rotinas estão diretamente ligadas aos padrões aplicados:
 
@@ -2054,8 +2045,8 @@ export class RegistrosController {
 &ensp; O trecho abaixo do arquivo registros.spec.ts ilustra a inicialização em memória do Fastify e a rotina cíclica de limpeza controlada da persistência:
 
 ```ts
-import { buildApp } from '../app.js';
-import { pool } from '../database/connection.js';
+import { buildApp } from '../../app.js';
+import { pool } from '../../database/connection.js';
 
 let app: ReturnType<typeof buildApp>;
 
@@ -2086,7 +2077,7 @@ describe('Endpoints de registros zootécnicos (/api/registros)', () => {
 
 | Padrão | Categoria | Princípios SOLID relacionados | Aplicação no projeto | Impacto nos testes| 
 |---|---|---|---|---|
-|Repository Pattern| Arquitetural| S, O, D| Centraliza as operações SQL na camada de persistência.| Permite o truncamento rápido de tabelas (`TRUNCATE`) no `beforeEach` para isolar os cenários de teste.
+|Repository Pattern| Arquitetural| S, O, D| Centraliza as operações SQL na camada de persistência.| Permite o truncamento rápido de tabelas (`TRUNCATE`) no `beforeEach` para isolar os cenários de teste.|
 |Singleton Pattern| Criacional|S, D| Compartilha uma instância única do pool do PostgreSQL.| Permite alternar de forma transparente para o banco de testes (`DATABASE_URL_TEST`) via variáveis de ambiente.|
 |Service Layer| Arquitetural| S, O, D| Concentra e isola as regras de negócio do sistema.| Facilita testes de integração via Supertest, validando o bloqueio de requisições inválidas por códigos HTTP (400, 401).|
 
@@ -2094,7 +2085,7 @@ describe('Endpoints de registros zootécnicos (/api/registros)', () => {
   <sup>Fonte: Próprios autores (2026).</sup>
 </div>
 
-#### 3.2.7.5 Alinhamento com as diretrizes do SWEBOK
+#### 3.2.5.5 Alinhamento com as diretrizes do SWEBOK
 
 &ensp; A aplicação dos padrões arquiteturais no backend também se relaciona com as diretrizes do Guide to the Software Engineering Body of Knowledge (SWEBOK), publicado pelo IEEE. Esse guia reúne boas práticas da engenharia de software e reforça a importância de decisões que favoreçam organização, manutenção e qualidade do sistema.<sup>[24](#ref24)</sup>
 
@@ -2236,7 +2227,7 @@ describe('Endpoints de registros zootécnicos (/api/registros)', () => {
 
 ### 3.3.3 Conclusão
 
-&ensp; Os wireframes apresentados estabelecem a estrutura navegacional e funcional da PecSync para todos os perfis operacionais previstos, cobrindo desde o registro em campo até a gestão consolidada dos dados. As decisões de modelagem refletem diretamente os requisitos funcionais, as regras de negócio e as necessidades identificadas nas personas, servindo de base para o desenvolvimento das interfaces de alta fidelidade nas próximas sprints.
+&ensp; Os wireframes apresentados estabeleceram a estrutura navegacional e funcional da PecSync para todos os perfis operacionais previstos, cobrindo desde o registro em campo até a gestão consolidada dos dados. As decisões de modelagem refletiram diretamente os requisitos funcionais, as regras de negócio e as necessidades identificadas nas personas, servindo de base para o desenvolvimento das interfaces de alta fidelidade.
 
 ## 3.4. Guia de estilos 
 
@@ -2308,7 +2299,7 @@ describe('Endpoints de registros zootécnicos (/api/registros)', () => {
 
 <p>Fonte: Próprios autores (2026).</p>
 </div>
-&ensp;A paleta totaliza 13 tokens de cor: 2 cores primárias da marca, 4 de texto, 4 de superfície e 3 de status (com o Verde Ação reutilizado como Sucesso). Os tokens devem ser implementados como variáveis CSS para garantir a consistência de ponta a ponta e facilitar manutenções escaláveis no código da aplicação. 
+&ensp;A paleta totaliza 27 tokens semânticos de cor, organizados em cinco grupos: 5 tokens de marca (`--color-brand-*`), 5 tokens de texto e contraste (`--color-text`, `--color-muted`, `--color-text-tertiary`, `--color-on-dark`, `--color-on-dark-muted`), 6 tokens de superfície e borda (`--color-surface-*`, `--color-border-*`), 7 tokens de status diretos (sucesso, alerta, alerta forte, erro, erro forte, informação, informação forte) e 4 tokens de superfície tonal de status (`--color-*-soft`), utilizados como fundos de chips e banners de notificação. Os tokens são implementados como variáveis CSS nativas no arquivo `tokens.css` e sobrescritos via seletor `[data-theme="dark"]` para suportar o modo escuro sem duplicação de componentes.
 
 ### 3.4.2 Tipografia
 
@@ -2490,6 +2481,19 @@ describe('Endpoints de registros zootécnicos (/api/registros)', () => {
 
 &ensp; Dessa forma, a adoção consciente de elementos visuais na PecSync não se limita a uma decisão estética, mas constitui uma estratégia funcional voltada à acessibilidade, padronização e eficiência operacional da plataforma. Os ícones, como principal recurso visual do sistema, atuam como linguagem comum de interação para usuários com diferentes níveis de letramento digital, desde gestores com alta familiaridade tecnológica até operadores de campo com experiência digital limitada, reduzindo a curva de aprendizado e minimizando ambiguidades operacionais. As imagens, por sua vez, aparecem de forma pontual e intencional, cumprindo funções específicas de identificação e comprovação dentro dos fluxos da plataforma.
 
+### 3.4.4 Tokens de layout
+
+&ensp; Além dos tokens de cor, o arquivo `tokens.css` define escalas de layout que padronizam o espaçamento, a tipografia, o arredondamento de bordas e as sombras da interface. O uso de variáveis CSS nativas para esses valores garante consistência entre os ambientes mobile e desktop e reduz divergências entre os artefatos de design e o código implementado.
+
+&ensp; A escala tipográfica é composta por seis tamanhos de texto — `xs` (0,75 rem), `sm` (0,875 rem), `md` (1 rem), `lg` (1,125 rem), `xl` (1,375 rem) e `2xl` (1,75 rem) — combinados com quatro pesos da Montserrat: Regular (400), Medium (500), SemiBold (600) e Bold (700). Essa escala reduzida elimina variações arbitrárias e assegura hierarquia visual legível nas condições de luminosidade presentes no ambiente rural.
+
+&ensp; O espaçamento segue uma progressão de dez passos baseada em múltiplos de 0,25 rem, de `--space-1` (0,25 rem) a `--space-12` (3 rem). Os valores intermediários ausentes da escala numérica (`space-9`, `space-11`) foram omitidos intencionalmente para evitar gradações visualmente indistinguíveis em dispositivos móveis.
+
+&ensp; A escala de raio de borda possui seis níveis — `sm` (0,25 rem), `md` (0,5 rem), `lg` (0,75 rem), `xl` (1 rem), `2xl` (1,25 rem) e `pill` (999 px) — aplicados conforme a hierarquia do componente: botões de ação primária utilizam `radius-2xl`, campos de formulário utilizam `radius-md` e chips de status utilizam `radius-pill`.
+
+&ensp; As sombras são intencionalmente discretas: `--shadow-sm` e `--shadow-md` utilizam opacidade baixa sobre a matiz verde escura da paleta, evitando que a profundidade visual dependa de sombras pesadas, incompatíveis com telas submetidas à luz solar direta. A hierarquia de profundidade da interface é obtida prioritariamente pela variação tonal das superfícies (`--color-surface`, `--color-surface-secondary`, `--color-surface-strong`), em conformidade com os princípios de design plano estabelecidos na seção 3.4.1.
+
+&ensp; Por fim, dois tokens de alvo de toque — `--touch-target` (3 rem / 48 px) e `--touch-target-lg` (3,5 rem / 56 px) — estabelecem as dimensões mínimas de área interativa para uso com luvas ou em condições de baixa precisão no campo, em conformidade com as diretrizes de acessibilidade móvel do WCAG 2.1.
 
 ## 3.5 Protótipo de alta fidelidade 
 
@@ -3366,6 +3370,8 @@ ORDER BY r.nome;
 
 &ensp; Para executar o projeto localmente, o fluxo inicia com o acesso à pasta `src`, por meio do comando `cd src`, seguido da instalação das dependências com `npm install`. Em seguida, é necessário configurar as variáveis sensíveis no arquivo `.env` e iniciar o servidor com `npm run dev`. Após a inicialização, a aplicação ficará disponível em `http://localhost:3000`, permitindo o envio de requisições por ferramentas como Postman ou Insomnia. Também é possível executar a suíte de testes com `npm run test` ou acessar a documentação pelo endpoint `http://localhost:3000/docs`.
 
+&ensp; Com a implementação do mecanismo de autenticação via JWT, todas as rotas da WebAPI, com exceção de `POST /api/login` e `POST /api/refresh`, exigem a presença do cabeçalho `Authorization: Bearer <token>` nas requisições. O token de acesso é obtido na resposta de `POST /api/login` e deve ser incluído explicitamente em cada chamada subsequente ao realizar testes manuais com Postman ou Insomnia. Requisições enviadas sem o cabeçalho de autorização retornam o status `401 Unauthorized`.
+
 
 &ensp; Abaixo, segue a representação da documentação do sistema PecSync gerada pelo Swagger.
 
@@ -3384,8 +3390,11 @@ ORDER BY r.nome;
 | Método | Endpoint | Descrição |
 |---|---|---|
 | POST | `/api/login` | Autentica o usuário |
+| POST | `/api/refresh` | Renova o access token a partir do refresh token |
+| POST | `/api/logout` | Encerra a sessão e invalida o refresh token |
 | POST | `/api/cadastro` | Cadastra um novo usuário |
 | GET | `/api/usuarios` | Lista usuários operacionais cadastrados |
+| GET | `/api/retiros` | Lista retiros ativos cadastrados no sistema |
 | GET | `/api/registros` | Lista registros zootécnicos |
 | GET | `/api/registros/exportacao` | Exporta registros zootécnicos |
 | GET | `/api/registros/:id` | Busca um registro pelo id |
@@ -3404,6 +3413,7 @@ ORDER BY r.nome;
 | POST | `/api/chamados/anexos` | Cria um anexo vinculado a um chamado |
 | PATCH | `/api/chamados/:id/status` | Atualiza o status de um chamado |
 | PATCH | `/api/chamados/:id/prioridade` | Atualiza a prioridade de um chamado |
+| DELETE | `/api/chamados/:id` | Remove um chamado de manutenção |
 | POST | `/api/anexos/upload` | Faz upload de um arquivo de anexo |
 | GET | `/api` | Retorna informações gerais da API |
 
@@ -3429,10 +3439,10 @@ ORDER BY r.nome;
 
 | Componente | Arquivo | Responsabilidade |
 |---|---|---|
-| Service Worker | `src/public/sw.js` | Cacheia o app shell do capataz, intercepta requisições e gerencia a fila offline em IndexedDB |
-| Módulo de registro do SW | `src/public/js/pwa-capataz.js` | Registra o Service Worker, repassa o status da fila para a UI e dispara a sincronização |
-| Frontend mobile | `src/public/js/mobile-app.js` | Exibe o status de conexão/sincronização e trata as respostas `202 { offline: true }` |
-| Endpoint de sincronização | `src/routes/sync.routes.ts`, `src/services/sync.service.ts`, `src/controllers/sync.controller.ts` | `POST /api/sync/deltas` - recebe o lote de registros pendentes e os persiste de forma idempotente |
+| Service Worker | `src/frontend/public/sw.js` | Cacheia o app shell do capataz, intercepta requisições e gerencia a fila offline em IndexedDB |
+| Módulo de registro do SW | `src/frontend/public/js/pwa-capataz.js` | Registra o Service Worker, repassa o status da fila para a UI e dispara a sincronização |
+| Frontend mobile | `src/frontend/public/js/mobile-app.js` | Exibe o status de conexão/sincronização e trata as respostas `202 { offline: true }` |
+| Endpoint de sincronização | `src/backend/routes/sync.routes.ts`, `src/backend/services/sync.service.ts`, `src/backend/controllers/sync.controller.ts` | `POST /api/sync/deltas` - recebe o lote de registros pendentes e os persiste de forma idempotente |
 
 &ensp; O fluxo abaixo resume o ciclo offline → online de um registro zootécnico:
 
@@ -3464,27 +3474,10 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 &ensp; Dessa forma, o PWA garante que o capataz consiga registrar eventos zootécnicos mesmo sem conexão, com a sincronização ocorrendo de forma manual via botão "sincronizar" assim que o sinal retorna, sem risco de duplicação de dados no backend através da lógica de idempotência.
 
-## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
-### 3.8.1. Autenticação
+## 3.8. Matriz de Rastreabilidade (RTM) 
 
-*Descreva o fluxo de autenticação implementado: persistência de senha com hash bcrypt/argon2 (parâmetros de custo explícitos e justificados), validação de credenciais e criação de sessão. Senhas em texto plano no banco não são aceitas.*
-
-### 3.8.2. Controle de sessão
-
-*Descreva o controle de sessão baseado em `session id` persistido em tabela própria, com expiração. Se optar por JWT, justifique a escolha explicando os trade-offs (stateless, não revogável, payload exposto).*
-
-### 3.8.3. Autorização
-
-*Descreva as regras de autorização por rota e por operação, baseadas no perfil do usuário autenticado. A verificação deve ocorrer no backend — o frontend nunca é fonte de verdade para autorização.*
-
-### 3.8.4. Estratégias de Resiliência
-
-*Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.).*
-
-## 3.9. Matriz de Rastreabilidade (RTM) 
-
-&ensp; A matriz a seguir apresenta a relação entre as personas, os requisitos funcionais, as regras de negócio, os endpoints implementados e os testes realizados no backend. Os casos de teste identificados de CT01 a CT30 orientam a validação manual dos contratos HTTP da API na ferramenta `Postman`. As evidências disponíveis podem ser verificadas diretamente na pasta `assets/documentação/computação/casos_testes`, a fim de permitir melhor visualização, em que cada imagem está nomeada conforme o respectivo caso de teste.
+&ensp; A matriz a seguir apresenta a relação entre as personas, os requisitos funcionais, as regras de negócio, os endpoints implementados e os testes realizados no backend. Os casos de teste identificados de CT01 a CT33 orientam a validação manual dos contratos HTTP da API na ferramenta `Postman`. As evidências disponíveis podem ser verificadas diretamente na pasta `assets/documentação/computação/casos_testes`, a fim de permitir melhor visualização, em que cada imagem está nomeada conforme o respectivo caso de teste.
 
 <div align="center">
   <sup>Quadro 45 – Matriz de rastreabilidade.</sup>
@@ -3492,7 +3485,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 | Persona | RF | RN | Endpoint | Tela | Teste | Evidência |
 |---------|----|----|----------|------|-------|-----------|
-| Rafael Lopes (Gerente), Maurício Gomes (Supervisor) e Antônio Oliveira (Time de Infraestrutura) | RF001, RF003 | RN01, RN17 | `POST /api/login` | Login | CT01 - autenticação com credenciais válidas e retorno de nível/permissões | <img src="../assets/documentação/computação/casos_testes/ct01.png" width="6500" alt="Evidência do CT01 no Postman"> |
+| Rafael Lopes (Gerente), Maurício Gomes (Supervisor) e Antônio Oliveira (Time de Infraestrutura) | RF001, RF003 | RN01, RN17 | `POST /api/login` | Login | CT01 - autenticação com credenciais válidas, retorno de accessToken JWT e nível/permissões | <img src="../assets/documentação/computação/casos_testes/ct01.png" width="6500" alt="Evidência do CT01 no Postman"> |
 | José Silva (Capataz) | RF002, RF003 | RN02 | `POST /api/login` | Acesso do Capataz | CT02 - acesso do Capataz vinculado a retiro | <img src="../assets/documentação/computação/casos_testes/ct02.png" width="6500" alt="Evidência do CT02 no Postman"> |
 | Rafael Lopes (Gerente), Maurício Gomes (Supervisor) e Antônio Oliveira (Time de Infraestrutura) | RF001 | RN01, RN02, RN03 | `POST /api/cadastro` | Cadastro administrativo de usuários | CT03 - cadastro de usuário e bloqueio de credencial duplicada | <img src="../assets/documentação/computação/casos_testes/ct03.png" width="6500" alt="Evidência do CT03 no Postman"> |
 | Maurício Gomes (Supervisor) e Rafael Lopes (Gerente) | RF004 | RN04, RN05 | `POST /api/tarefas` | Designar tarefas | CT04 - criação de tarefa com campos obrigatórios | <img src="../assets/documentação/computação/casos_testes/ct04.png" width="6500" alt="Evidência do CT04 no Postman"> |
@@ -3522,6 +3515,9 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 | José Silva (Capataz), Maurício Gomes (Supervisor), Rafael Lopes (Gerente) e Antônio Oliveira (Time de Infraestrutura) | RF014, RF016 | RN06, RN18 | `POST /api/anexos/upload` | Evidências e anexos | CT28 - upload válido de mídia em base64 com retorno dos metadados | Testes feitos na spec de testes de integração |
 | José Silva (Capataz), Maurício Gomes (Supervisor), Rafael Lopes (Gerente) e Antônio Oliveira (Time de Infraestrutura) | RF014, RF016 | RN06, RN18 | `POST /api/anexos/upload` | Evidências e anexos | CT29 - rejeição de arquivo inválido ou acima do limite permitido | Testes feitos na spec de testes de integração |
 | José Silva (Capataz) | RF024 | RN16 | `POST /api/sync/deltas` | Sincronização offline | CT30 - sincronização de lote offline com registros aceitos e reenvio de `client_uuid` duplicado ignorado sem duplicação | Testes feitos na spec de testes de integração |
+| José Silva (Capataz), Maurício Gomes (Supervisor), Rafael Lopes (Gerente) e Antônio Oliveira (Time de Infraestrutura) | RF001 | RN01, RN17 | `POST /api/refresh` | Sessão autenticada | CT31 - renovação de access token com refresh token válido em cookie HttpOnly | Testes feitos na spec de testes de integração |
+| José Silva (Capataz), Maurício Gomes (Supervisor), Rafael Lopes (Gerente) e Antônio Oliveira (Time de Infraestrutura) | RF001 | RN01, RN17 | `POST /api/logout` | Sessão autenticada | CT32 - encerramento de sessão com invalidação e limpeza do cookie de refresh token | Testes feitos na spec de testes de integração |
+| José Silva (Capataz), Maurício Gomes (Supervisor) e Rafael Lopes (Gerente) | RF015 | RN09 | `DELETE /api/chamados/:id` | Gestão de chamados | CT33 - remoção de chamado pelo usuário que o abriu, com rejeição para solicitantes distintos | Testes feitos na spec de testes de integração |
 
 <div align="center">
   <sup>Fonte: Próprios autores (2026).</sup>
@@ -3628,9 +3624,9 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 ### 4.2.3. O que não foi concluído
 
-&ensp;A implementação de autenticação baseada em JWT e a autorização de rotas com tokens ou sessão não foram concluídas nesta versão. Essa decisão foi consciente: priorizou-se a integração funcional dos fluxos operacionais para permitir validação com o parceiro antes de endurecer a camada de segurança. Dessa forma, o controle de acesso por perfil de usuário ainda não está aplicado na camada de proteção das rotas da API, e a geração e validação de tokens no login, o logout seguro e a restrição de operações por perfil autorizado serão consolidados na próxima versão.
+&ensp;A implementação de autenticação baseada em JWT e a autorização de rotas com tokens ou sessão não foram concluídas nesta versão. Essa decisão foi consciente: priorizou-se a integração funcional dos fluxos operacionais para permitir validação com o parceiro antes de endurecer a camada de segurança. A geração e validação de tokens no login, o logout seguro, a renovação de sessão via refresh token e a restrição de operações por perfil autorizado foram consolidados na segunda versão da aplicação, conforme detalhado na seção 3.7.
 
-&ensp;A edição e exclusão de registros pelo Capataz dentro do período permitido também não foram finalizadas na experiência mobile, ficando previstas para a próxima sprint. Por fim, a validação da interface por meio de testes de usabilidade com usuários reais ainda não foi realizada, sendo prevista para a etapa final do projeto.
+&ensp;A edição e exclusão de registros pelo Capataz dentro do período permitido também não foram finalizadas na experiência mobile nesta versão. Por fim, a validação da interface por meio de testes de usabilidade com usuários reais foi conduzida na etapa final do projeto, com os resultados documentados na seção 5.2.
 
 ### 4.2.4. Dificuldades técnicas enfrentadas
 
@@ -3653,9 +3649,37 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 - Refinar a experiência de edição e exclusão de registros pelo Capataz na interface mobile.
 - Realizar testes de usabilidade com usuários reais e ajustar a interface a partir dos feedbacks coletados junto ao parceiro BrPec.
 
-## 4.3. Versão final da aplicação web (sprint 5)
+## 4.3. Versão final da aplicação web 
 
-*Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas.*
+### 4.3.1. Visão geral da versão final da aplicação
+
+&ensp; A versão final da PecSync marcou a consolidação de todos os fluxos operacionais em uma aplicação completa, segura e refinada. O foco desta sprint foi encerrar as pendências técnicas da versão anterior, em especial a camada de autenticação e autorização, validar a experiência de uso com usuários reais por meio de testes de usabilidade com 11 participantes e incorporar os ajustes de interface identificados ao longo do desenvolvimento. Com isso, a aplicação passou a operar com controle de acesso por perfil, comportamento offline validado em dispositivos móveis e uma interface alinhada ao feedback coletado nos testes de usabilidade.
+
+
+### 4.3.2. O que foi implementado
+
+&ensp; A autenticação baseada em JWT foi concluída, contemplando a geração e validação de tokens no login e a invalidação de sessão no logout. A autorização de rotas com proteção por token foi aplicada em toda a API, garantindo que apenas perfis autorizados acessem operações específicas, encerrando a principal pendência técnica da versão anterior.
+
+&ensp; O comportamento offline foi validado em dispositivos móveis nas condições reais de conectividade, verificando a sincronização de dados após o restabelecimento da conexão em ambiente de uso efetivo. A experiência de edição e exclusão de registros pelo capataz na interface mobile foi refinada e entregue, completando o fluxo de manejo do rebanho de ponta a ponta no dispositivo.
+
+&ensp; Foram realizados testes de usabilidade com 11 usuários reais, cujos feedbacks orientaram ajustes de interface incorporados ainda nesta sprint. Entre as melhorias implementadas, destacam-se a remoção do bloco de confirmação da função do usuário no login, a logo da PecSync tornada clicável em todas as interfaces com retorno à home page, o aprimoramento da aba de manejo com ícones maiores e espaçamento padronizado, a substituição do símbolo de óbito para evitar confusão com o ícone do PIX, a paginação do histórico de registros, a padronização das caixas de texto para o rótulo "observação", a correção da ordem de seleção ao atribuir tarefas alterada de capataz → retiro para retiro → capataz, a substituição da aba "Perfil" pela aba "Chamados" na interface do capataz, a adição de asterisco (*) nos campos obrigatórios dos formulários, a conversão do campo de motivo de óbito para checklist, a unificação das caixas de texto no formulário de morte, a remoção do campo de status ao criar tarefas, a revisão da navegação das interfaces de supervisor e gerente com adição de ícones e elementos visuais, os filtros de exportação ampliados com seleção por retiro e atalhos de período como "últimos 7 dias" e "últimos 30 dias", a remoção de ícones superiores nas interfaces administrativas e a correção do fechamento da aba de detalhes de tarefa ao arrastar para baixo. Nos registros zootécnicos, os campos de retiro de origem e destino passaram a ser exibidos corretamente ao selecionar transferência interna, os termos "movimentação" e "óbito" foram padronizados para "transferência" e "morte" e foi implementada a possibilidade de registrar mais de uma categoria de gado com suas respectivas quantidades em um mesmo registro.
+
+### 4.3.3. O que não foi concluído
+
+&ensp; Todas as pendências registradas na versão anterior foram endereçadas e entregues nesta sprint, não havendo itens remanescentes em aberto. A aplicação é entregue em sua versão final com todos os fluxos operacionais funcionais, a camada de segurança implementada e a interface refinada com base no feedback dos testes de usabilidade.
+
+### 4.3.4. Dificuldades técnicas enfrentadas
+
+&ensp; As principais dificuldades técnicas desta sprint concentraram-se em duas frentes: responsividade e integração da autenticação com o mecanismo offline do PWA.
+
+&ensp; Na frente de responsividade, a adequação das interfaces para diferentes dispositivos exigiu um esforço significativo de refatoração. Como o desenvolvimento inicial priorizou a versão desktop, a conversão para um layout responsivo mobile demandou revisões estruturais nas telas, ajustando proporções, espaçamentos e comportamentos de navegação para garantir usabilidade adequada em telas menores.
+
+&ensp; Na frente de autenticação, a principal complexidade esteve na integração do JWT com o funcionamento offline do PWA. Como o service worker opera de forma assíncrona e intercepta requisições antes que a aplicação esteja completamente carregada, garantir que os tokens fossem armazenados, recuperados e anexados corretamente às rotas protegidas do frontend, inclusive em cenários sem conexão, exigiu atenção especial ao ciclo de vida do token e à estratégia de persistência adotada.
+
+### 4.3.5. Próximos passos
+
+&ensp; As evoluções naturais da solução a partir desta versão estão detalhadas na seção 7.4, que apresenta os planos de trabalhos futuros organizados em cinco frentes: segurança avançada, com a adoção de refresh tokens e controle de sessões simultâneas; otimização de desempenho, com paginação server-side e estratégias de cache; atualização contínua de dependências e refatoração do código; ampliação da cobertura de testes com cenários end-to-end; e expansão funcional da plataforma para a área agrícola da BrPec. 
+
 
 # <a name="c5"></a>5. Testes
 
@@ -3721,7 +3745,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 &ensp; Os testes desta seção cobrem a camada Service, verificando se cada Regra de Negócio (RN) é aplicada corretamente em caixa-branca. Diferentemente de uma abordagem unitária pura baseada em *mocks* de persistência, os testes adotados neste projeto instanciam os repositórios reais e acessam um banco PostgreSQL de teste. Cada suíte executa um ciclo controlado de limpeza e inicialização (`TRUNCATE` $\rightarrow$ `INSERT` de estado mínimo) no gancho `beforeEach`, garantindo isolamento total, previsibilidade e ausência de efeitos colaterais entre os casos de teste.
 
-&ensp; A cobertura mínima exigida é de 80% na camada Service, medida e validada de forma objetiva através do relatório consolidado gerado pelo comando operacional: `npm test -- --coverage`, cujo resultado completo por camada é apresentado na seção 5.1.5.2."
+&ensp; A cobertura mínima exigida é de 80% na camada Service, medida e validada de forma objetiva através do relatório consolidado gerado pelo comando operacional: `npm test -- --coverage`, cujo resultado completo por camada é apresentado na seção 5.1.5.2.
 
 &ensp; Os identificadores dos casos de teste seguem estritamente o padrão de rastreabilidade `CT[NÚMERO]`, vinculando-se explicitamente às regras de negócio correspondentes. A ordenação adotada reflete diretamente a prioridade das RN definida no Artefato 3, garantindo que os cenários de maior criticidade operacional sejam apresentados primeiro, com RN01 e RN02 no topo, por governarem o controle de acesso e a segregação de perfis, e RN14/RN15 na base, por cobrirem validações matemáticas e temporais dos registros zootécnicos. Esse padrão unificado permite o mapeamento direto e bidirecional na matriz de rastreabilidade estruturada nas seções subsequentes do projeto.
 
@@ -3731,7 +3755,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 &ensp; Cada arquivo de teste instancia os repositórios reais e os serviços correspondentes, conectando-se diretamente ao banco de dados de teste configurado em `DATABASE_URL_TEST`. O determinismo e a estabilidade da execução assíncrona são garantidos por três mecanismos arquiteturais:
 
-- **`limparEPopularBanco()` no `beforeEach`:** Executa um comando `TRUNCATE TABLE ... RESTART IDENTITY CASCADE` nas tabelas pertinentes da suíte, seguido de um `INSERT` estrito apenas com os dados base necessários (como os níveis de utilizador, registos de referência e retiros).
+- **`limparEPopularBanco()` no `beforeEach`:** Executa um comando `TRUNCATE TABLE ... RESTART IDENTITY CASCADE` nas tabelas pertinentes da suíte, seguido de um `INSERT` estrito apenas com os dados base necessários (como os níveis de utilizador, registros de referência e retiros).
 - **`jest.setTimeout(30000)`:** Configura o limite de tempo de execução para 30 segundos, prevenindo falhas espúrias decorrentes de flutuações de latência de rede ou contenção temporária no pool do banco de dados.
 - **`afterAll` com `pool.end()`:** Garante o encerramento definitivo do pool de conexões do driver `pg` após o término da execução de todos os blocos, evitando handles abertos que gerariam travamentos ou *timeouts* no Jest.
 
@@ -3756,7 +3780,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 | **CT-UNI06** | `criarTarefa` | Cria e persiste uma tarefa válida aplicando os valores padrão da base de dados. | RN04 | Objeto persistido com `prioridade: 'media'`, `recorrencia: 'unica'` e `status_tarefa: 'pendente'`. |
 | **CT-UNI07** | `criarTarefa` | Rejeita a criação se o título for composto apenas por espaços em branco. | RN04 | Dispara exceção contendo o fragmento de erro: `'vazio'`. |
 | **CT-UNI08** | `criarTarefa` | Bloqueia a persistência se o formato textual da data for inválido. | RN04 | Dispara exceção contendo o fragmento de erro: `'data_tarefa'`. |
-| **CT-UNI09** | `listarTarefas` | Retorna as tarefas cadastradas aplicando filtros cumulativos por retiro e data. | RN05 | Retorna um array contendo exclusivamente o registo correspondente aos filtros. |
+| **CT-UNI09** | `listarTarefas` | Retorna as tarefas cadastradas aplicando filtros cumulativos por retiro e data. | RN05 | Retorna um array contendo exclusivamente o registro correspondente aos filtros. |
 | **CT-UNI10** | `atualizarTarefa` | Modifica os campos de título, prioridade e status de uma tarefa existente. | RN04 | Retorna o objeto contendo as novas propriedades atualizadas com sucesso. |
 | **CT-UNI11** | `atualizarTarefa` | Impede a atualização caso o novo título submetido seja composto por espaços. | RN04 | Dispara exceção contendo o fragmento de erro: `'vazio'`. |
 | **CT-UNI12** | `atualizarTarefa` | Bloqueia a atualização se uma string de data inválida for enviada no payload. | RN04 | Dispara exceção contendo o fragmento de erro: `'data_tarefa'`. |
@@ -3779,12 +3803,12 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 | Caso de Teste | Método | Descrição | RN Vinculada | Resultado Esperado |
 | :--- | :--- | :--- | :---: | :--- |
-| **CT-UNI18** | `listarRegistrosZootecnicos` | Recupera os registos zootécnicos filtrando os resultados por um período de datas. | RN07 | Retorna um array contendo os registos cujas datas estejam dentro do intervalo. |
-| **CT-UNI19** | `buscarRegistroZootecnicoPorId` | Localiza e retorna as propriedades completas de um registo através do seu ID. | RN07 | Retorna o objeto detalhado correspondente ao identificador fornecido. |
-| **CT-UNI20** | `criarRegistroZootecnico` | Rejeita o registo se a quantidade de animais informada for igual a zero. | RN14 | Dispara exceção com a mensagem exata: `'A quantidade deve ser maior que zero.'`. |
-| **CT-UNI21** | `criarRegistroZootecnico` | Permite a criação estável do registo caso a data de gravação seja omitida. | RN15 | Retorna o objeto contendo o `id` preenchido e as sub-tabelas populadas. |
-| **CT-UNI22** | `criarRegistroZootecnico` | Salva com sucesso um registo de nascimento com os seus detalhes complementares. | RN13–15 | Retorna a estrutura com a confirmação da quantidade e a categoria do animal. |
-| **CT-UNI23** | `atualizarRegistroZootecnico` | Atualiza com sucesso as propriedades quantitativas de um registo no banco. | RN14 | Retorna o documento modificado refletindo a nova quantidade informada. |
+| **CT-UNI18** | `listarRegistrosZootecnicos` | Recupera os registros zootécnicos filtrando os resultados por um período de datas. | RN07 | Retorna um array contendo os registros cujas datas estejam dentro do intervalo. |
+| **CT-UNI19** | `buscarRegistroZootecnicoPorId` | Localiza e retorna as propriedades completas de um registro através do seu ID. | RN07 | Retorna o objeto detalhado correspondente ao identificador fornecido. |
+| **CT-UNI20** | `criarRegistroZootecnico` | Rejeita o registro se a quantidade de animais informada for igual a zero. | RN14 | Dispara exceção com a mensagem exata: `'A quantidade deve ser maior que zero.'`. |
+| **CT-UNI21** | `criarRegistroZootecnico` | Permite a criação estável do registro caso a data de gravação seja omitida. | RN15 | Retorna o objeto contendo o `id` preenchido e as sub-tabelas populadas. |
+| **CT-UNI22** | `criarRegistroZootecnico` | Salva com sucesso um registro de nascimento com os seus detalhes complementares. | RN13–15 | Retorna a estrutura com a confirmação da quantidade e a categoria do animal. |
+| **CT-UNI23** | `atualizarRegistroZootecnico` | Atualiza com sucesso as propriedades quantitativas de um registro no banco. | RN14 | Retorna o documento modificado refletindo a nova quantidade informada. |
 | **CT-UNI24** | `exportarRegistros` | Bloqueia a extração de relatórios caso o nível do utilizador não possua privilégios. | RN07 | Dispara exceção com a mensagem: `'Usuario nao possui permissao...'`. |
 | **CT-UNI25** | `exportarRegistros` | Gera e extrai um relatório de movimentação no formato binário XLSX para gerentes. | RN07 | Retorna um objeto contendo o `conteudo` como `Buffer` e o tipo MIME do Excel. |
 
@@ -3808,7 +3832,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
     * **Act (Execução):** Invoca-se de forma assíncrona o método `service.cadastrarUsuario('', 'supervisor', 'user.vazio', 'senha123', null)`.
     * **Assert (Verificação):** O Jest intercepta a execução avaliando se a Promise foi rejeitada com o erro esperado através da asserção: `.rejects.toThrow('Nome e obrigatorio')`.
 * **Determinismo do Caso:** Garantido pelo isolamento do ciclo de vida da base de dados. Como a tabela `usuarios` sofre um `TRUNCATE ... CASCADE` imediatamente antes deste teste, o sistema assegura que conflitos de credenciais duplicadas ou estados residuais de execuções anteriores não mascarem a validação isolada do campo vazio.
-* **Caminho de Falha:** Se a camada Service omitir a validação e falhar ao interceptar preventivamente a string vazia, a requisição avançará e tentará persistir o registo nulo no banco. O teste falhará apontando uma violação de asserção do Jest, acusando que a Promise resolveu com sucesso um cadastro que deveria ter sido sumariamente bloqueado.
+* **Caminho de Falha:** Se a camada Service omitir a validação e falhar ao interceptar preventivamente a string vazia, a requisição avançará e tentará persistir o registro nulo no banco. O teste falhará apontando uma violação de asserção do Jest, acusando que a Promise resolveu com sucesso um cadastro que deveria ter sido sumariamente bloqueado.
 
 **2. 	CT-UNI04 — Autenticação realizada com credencial e senha corretas (RN01 / RF001)**
 
@@ -3822,7 +3846,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 * **Prioridade e Vínculo com a RN:** Também inserido no escopo crítico do RF001, este cenário valida a rota principal de autenticação do ecossistema. A **RN01** exige que a validação de acesso confira rigorosamente a correspondência do identificador alfanumérico juntamente com o hash criptográfico gerado pelo algoritmo SHA-256 a partir da senha introduzida pelo utilizador.
 * **Demonstração do Padrão AAA:**
-    * **Arrange (Preparação):** O estado inicial limpa o banco, insere o nível de utilizador `'supervisor'` e gera manualmente um registo na tabela `usuarios` contendo a credencial `'user.ok'` e o hash SHA-256 legítimo da senha plana `'senha12345'`.
+    * **Arrange (Preparação):** O estado inicial limpa o banco, insere o nível de utilizador `'supervisor'` e gera manualmente um registro na tabela `usuarios` contendo a credencial `'user.ok'` e o hash SHA-256 legítimo da senha plana `'senha12345'`.
     * **Act (Execução):** Aciona-se a execução do método de negócio: `service.autenticar('user.ok', 'senha12345')`.
     * **Assert (Verificação):** Executam-se três asserções estruturais sobre o objeto retornado: garante-se que o retorno está definido (`toBeDefined()`), que o utilizador mapeado possui a credencial correta (`toBe('user.ok')`) e que o status de atividade está habilitado (`toBe(true)`).
 * **Determinismo do Caso:** O determinismo reside na inserção direta da massa de dados controlada via consultas SQL brutas (`pool.query`) no bloco de preparação. Isto assegura que o teste utilize sempre um par de credencial/hash conhecido e imutável, blindando a suíte contra quaisquer falhas espúrias de comunicação ou indisponibilidade de APIs externas de criptografia.
@@ -3862,7 +3886,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
     * **Act (Execução):** Submete-se o objeto de dados inválido ao método de criação: `service.criarTarefa({ criado_por: supervisorId, retiro_id: retiroId, titulo: '    ', data_tarefa: '2026-06-15' })`.
     * **Assert (Verificação):** O interpretador de testes Jest avalia se o erro interno foi lançado corretamente verificando se a Promise rejeitou com a mensagem esperada: `.rejects.toThrow('vazio')`.
 * **Determinismo do Caso:** O determinismo é garantido porque os identificadores relacionais necessários (`supervisorId` e `retiroId`) são gerados de maneira controlada a cada ciclo de execução no gancho `beforeEach`. Isso afasta o risco de falhas por quebra de chaves estrangeiras (`FOREIGN KEY`), garantindo que o único motivo para a rejeição da Promise seja estritamente o título malformado.
-* **Caminho de Falha:** Se o Service validar apenas se a propriedade do título está definida, ignorando a ocorrência de espaços em branco, a requisição prosseguirá e persistirá o registo no banco real. Isso causaria a inserção de tarefas invisíveis ou corrompidas no painel operacional dos colaboradores em campo. O teste acusará falha ao verificar que nenhuma exceção foi capturada.
+* **Caminho de Falha:** Se o Service validar apenas se a propriedade do título está definida, ignorando a ocorrência de espaços em branco, a requisição prosseguirá e persistirá o registro no banco real. Isso causaria a inserção de tarefas invisíveis ou corrompidas no painel operacional dos colaboradores em campo. O teste acusará falha ao verificar que nenhuma exceção foi capturada.
 
 **5. CT-UNI20 — Quantidade menor ou igual a zero em registro zootécnico é rejeitada (RN14 / RF010)**
 
@@ -3879,7 +3903,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
     * **Arrange (Preparação):** O banco de dados limpa as tabelas zootécnicas e gera as chaves de utilizadores necessárias. Monta-se um payload de nascimento para a categoria `'bezerro'`, configurando deliberadamente o campo numérico `quantidade` com o valor limite inválido `0`.
     * **Act (Execução):** Invoca-se de forma assíncrona o método responsável pelo processamento do evento: `service.criarRegistroZootecnico(payload)`.
     * **Assert (Verificação):** O Jest monitoriza a Promise e assevera o lançamento da exceção matemática correta através da instrução de checagem exata: `.rejects.toThrow('A quantidade deve ser maior que zero.')`.
-* **Determinismo do Caso:** O cenário mantém-se 100% determinístico através do isolamento total providenciado pelo descarte em cascata de dados das tabelas relacionais (`transferencias`, `obitos`, `nascimentos`, `registros_zootecnicos`) executado no `beforeEach`. Isto impede qualquer interferência de somatórios ou duplicidades de registos anteriores, focando estritamente na validação matemática da entrada atual.
+* **Determinismo do Caso:** O cenário mantém-se 100% determinístico através do isolamento total providenciado pelo descarte em cascata de dados das tabelas relacionais (`transferencias`, `obitos`, `nascimentos`, `registros_zootecnicos`) executado no `beforeEach`. Isto impede qualquer interferência de somatórios ou duplicidades de registros anteriores, focando estritamente na validação matemática da entrada atual.
 * **Caminho de Falha:** Se a camada Service falhar ao aplicar a validação matemática explícita sobre a propriedade numérica, a transação avançará para a base de dados. O evento seria gravado com quantidade zero, gerando inconsistências severas e silenciosas nos relatórios estatísticos consumidos pela gerência. O teste capturará esse comportamento anómalo e reportará uma falha de asserção por ausência de erro.
 
 ### 5.1.3. Testes de Integração de Endpoints (black-box)
@@ -4119,19 +4143,323 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 | **CT-SYNC09** | Recurso Inexistente | Controla erro ao sincronizar evento com `retiro_id` inexistente | RN16 | RF024 | `POST /api/sync/deltas` |
 | **CT-SYNC10** | Sucesso | Confirma que o registro foi gravado no banco após retorno positivo | RN16 | RF024, RF010, RF014 | `POST /api/sync/deltas` |
 
-&ensp; Os casos de teste distribuídos entre as três suítes cobrem de forma rastreável as principais regras de negócio e requisitos funcionais do sistema. A cobertura média de **95,71%** na camada Service, combinada com a ausência de falhas no output do Jest, confirma que o backend está estável e que as regras críticas de autenticação, manejo de rebanho, gestão de tarefas, chamados de manutenção e sincronização offline estão devidamente protegidas contra regressões. O mapeamento CT → RN → RF apresentado garante rastreabilidade completa entre os testes implementados, regras de negóco e requisitos funcionais do sistema.
+&ensp; Os casos de teste distribuídos entre as três suítes cobrem de forma rastreável as principais regras de negócio e requisitos funcionais do sistema. A cobertura média de **95,71%** na camada Service, combinada com a ausência de falhas no output do Jest, confirma que o backend está estável e que as regras críticas de autenticação, manejo de rebanho, gestão de tarefas, chamados de manutenção e sincronização offline estão devidamente protegidas contra regressões. O mapeamento CT → RN → RF apresentado garante rastreabilidade completa entre os testes implementados, regras de negócio e requisitos funcionais do sistema.
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
+&ensp; Os testes de usabilidade constituem uma etapa central no ciclo de validação de qualquer sistema interativo, pois permitem avaliar se a interface desenvolvida atende de forma efetiva às necessidades reais dos seus usuários. Enquanto os testes automatizados apresentados na seção anterior verificam a correção técnica do backend, os testes de usabilidade investigam a experiência de uso do sistema, identificando barreiras de compreensão, dificuldades de navegação e inconsistências entre o comportamento esperado pelo usuário e o comportamento real da aplicação.
+
+&ensp; Para a condução dos testes de usabilidade da PecSync, foram envolvidos quatro perfis distintos de participantes, o que permite uma avaliação abrangente e representativa da aplicação:
+
+- **Usuários com Conhecimento Contextual:** Alunos da turma de desenvolvimento que participaram do processo de construção do projeto. Esse perfil já possui familiaridade com os fluxos e as decisões de design da aplicação, o que permite identificar inconsistências em relação à especificação definida.
+
+- **Usuário Especialista:** Professor com formação técnica em Graphic Design, além de conhecimento do contexto do projeto. Esse perfil conduz uma análise mais criteriosa, fundamentada em princípios de usabilidade como as heurísticas de Nielsen, sendo capaz de identificar problemas estruturais que podem passar despercebidos por avaliadores não especializados.
+
+- **Usuários Sem Conhecimento Prévio:** Alunos da Inteli externos ao projeto, sem contato anterior com a PecSync. Por não carregarem os vieses de quem participou do desenvolvimento, esse perfil representa o olhar mais próximo do usuário real em um primeiro acesso à plataforma.
+
+- **Usuários Finais do Domínio:** Representantes da BrPec Agropecuária S.A., sendo um Supervisor e um Gerente, que compõem o público-alvo legítimo da aplicação. Por dominarem o contexto operacional da pecuária e os fluxos de trabalho que a PecSync busca digitalizar, esse perfil é o mais relevante do ponto de vista de validação funcional e aderência à realidade do uso em campo.
+
+&ensp; A diversidade de perfis foi intencional: cada grupo contribui com uma perspectiva diferente sobre a aplicação, possibilitando que os resultados abranjam tanto aspectos técnicos de design quanto a adequação da solução às necessidades práticas dos usuários reais. Os resultados dos testes estão organizados nas subseções a seguir, sendo a seção 5.2.1 dedicada ao relatório dos testes de guerrilha, conduzidos em sessões rápidas e informais com foco em identificar problemas críticos de usabilidade, e a seção 5.2.2 ao relatório dos testes SUS (System Usability Scale), que quantifica a percepção geral de usabilidade da plataforma por meio de uma escala padronizada internacionalmente. 
+
 ### 5.2.1. Relatório de testes de guerrilha
 
-*Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização).*
+&ensp; Os testes de guerrilha foram conduzidos com 11 participantes pertencentes aos quatro perfis definidos para esta avaliação: 1 Usuário com Conhecimento Contextual (estudante da Inteli com conhecimento interno do projeto), 1 Usuário Especialista (professor de Design do Inteli), 7 Usuários Sem Conhecimento Prévio (estudantes do Inteli externos ao projeto) e 2 Usuários Finais do Domínio (Gerente e Supervisor da BrPec Agropecuária). Cada participante foi exposto a um conjunto de tarefas que cobrem os principais fluxos do sistema, simulando cenários reais de uso da PecSync. A seguir, cada tarefa é descrita com suas etapas, expectativas, ocorrências consolidadas e uma análise técnica dos resultados.
+
+**Tarefa 1 — Acesso como Capataz e Visualização de Tarefas**
+ 
+**Enunciado:** *Suponha que você é um capataz do Retiro Acurizal e acabou de começar o seu turno. Utilize o sistema para acessar sua interface e verificar quais tarefas estão atribuídas a você hoje.*
+ 
+**Etapas, Expectativas e Ocorrências:**
+ 
+| **Etapa** | **Descrição** | **Expectativa** | **Ocorrências Consolidadas** |
+|---|---|---|---|
+| 1 | Acessar a aplicação e selecionar a opção "Operação em campo" | Acessar a opção correta com facilidade | Todos os participantes acessaram a parte correta da plataforma sem dificuldade |
+| 2 | Inserir o nome do usuário fornecido | Inserir o nome com facilidade | 4 de 11 participantes tiveram dificuldade devido à necessidade de acento no nome; os demais não encontraram problema, embora alguns tenham notado a exigência de acentuação |
+| 3 | Visualizar o dashboard e as tarefas em aberto do dia | Visualizar as tarefas imediatamente após o login | A maioria visualizou corretamente; 3 participantes (Thiago, Cléber e Rogério) ficaram confusos com a navegação geral do dashboard |
+| 4 | Clicar em uma tarefa para visualizar seus detalhes | Acessar os detalhes de forma intuitiva | 3 participantes (Thiago, Cléber e Rogério) confundiram a área de tarefas com os chamados de manutenção exibidos abaixo; Isabella identificou que o botão de "descer" para sair do modal de detalhes não estava funcionando |
+ 
+**Resultados Gerais:**
+ 
+| **Resultado** |**Quant. Usuários** | **%**|
+|---|---|---|
+| Conseguiu com sucesso | 7 | 63,6% |
+| Conseguiu com dificuldade | 4 | 36,4% |
+| Não conseguiu | 0 | 0% |
+ 
+**Análise Técnica:**
+ 
+&ensp; A Tarefa 1 revelou dois problemas distintos de usabilidade. O primeiro, recorrente em quatro participantes de perfis diferentes, diz respeito à exigência de acento no campo de nome do capataz durante o login. A solução adotada pela equipe foi padronizar os nomes de usuário em letras maiúsculas e sem acentuação, eliminando a ambiguidade de digitação e tornando o login mais resiliente para o perfil do capataz, que frequentemente opera em dispositivos móveis em condições de campo.
+ 
+&ensp; O segundo problema está na arquitetura de informação da interface do capataz: a ausência de uma separação visual clara entre tarefas e chamados de manutenção gerou confusão para três participantes, incluindo o Gerente da BrPec. Esse dado é especialmente relevante porque Cléber e Rogério têm familiaridade com o contexto operacional da fazenda, o que indica que o problema não é de falta de conhecimento do domínio, mas de hierarquia visual insuficiente, por isso a solução adotada foi incluir a seção de chamados diretamente na aba de navegação, evitando que o usuário precise buscá-la dentro da tela de tarefas. Também foi identificado um bug pontual no modal de detalhes da tarefa: o botão de navegação "descer" para fechar o modal não estava funcional, forçando o uso exclusivo do botão de saída e reduzindo a fluidez da navegação, problema que foi corrigido pela equipe ao longo do sprint.
+ 
+---
+**Tarefa 2 — Registro de Nascimento de Animais**
+ 
+**Enunciado:** *Suponha que você é um capataz em campo e observou o nascimento de 5 bezerros no retiro. Utilize o sistema para registrar esse evento zootécnico no modo online.*
+ 
+**Etapas, Expectativas e Ocorrências:**
+ 
+| **Etapa** | **Descrição** | **Expectativa** | **Ocorrências Consolidadas** |
+|---|---|---|---|
+| 1 | Navegar até a seção de Manejo | Navegar sem dificuldade | Todos os participantes navegaram sem dificuldade |
+| 2 | Selecionar a opção de criar registro de Nascimento | Localizar o formulário sem dificuldade | 2 participantes tiveram dificuldade para encontrar a opção de registro; os demais não apresentaram problemas |
+| 3 | Preencher os campos obrigatórios: retiro, categoria e quantidade | Identificar campos obrigatórios e preencher corretamente | 2 participantes sinalizaram ausência de indicação visual de obrigatoriedade dos campos; 1 participante teve dúvida sobre categorias por falta de conhecimento do domínio pecuário |
+| 4 | Utilizar o recurso de transcrição de voz e submeter o registro | Utilizar o recurso de voz sem dificuldade | 4 participantes não conseguiram usar a transcrição de voz em dispositivos iOS |
+ 
+**Resultados Gerais:**
+ 
+| **Resultado** | **Quant. Usuários** | **%** |
+|---|---|---|
+| Conseguiu com sucesso | 7 | 63,6% |
+| Conseguiu com dificuldade | 3 | 27,3% |
+| Não conseguiu | 0 | 0% |
+| Não Testou | 1 | 9,1% |
+ 
+**Análise Técnica:**
+ 
+&ensp; A dificuldade com o recurso de transcrição de voz, registrada por 4 participantes, ocorreu em dispositivos iOS utilizados durante os testes. Vale destacar, entretanto, que o perfil real do capataz operará com dispositivos Android, sistema para o qual a funcionalidade foi desenvolvida e validada. A ocorrência nos testes, portanto, reflete uma limitação do ambiente de avaliação e não representa um problema funcional para o contexto de uso real da aplicação.
+ 
+&ensp; A ausência de marcadores visuais de obrigatoriedade nos campos do formulário (como asterisco ou destaque de cor) gerou incerteza para pelo menos 1 participante. Esse tipo de feedback visual é previsto nas heurísticas de Nielsen sob o princípio de visibilidade do estado do sistema e prevenção de erros, e sua implementação é de baixo custo técnico com alto impacto na experiência de preenchimento.
+
+**Tarefa 3 — Registro de Óbito com Evidência Obrigatória**
+ 
+**Enunciado:** *Suponha que você é um capataz e encontrou um animal morto no pasto. Utilize o sistema para registrar o óbito, sabendo que é necessário anexar uma foto como comprovação.*
+ 
+**Etapas, Expectativas e Ocorrências:**
+ 
+| **Etapa** | **Descrição** | **Expectativa** | **Ocorrências Consolidadas** |
+|---|---|---|---|
+| 1 | Navegar até Manejo/Registros e selecionar o tipo Óbito | Navegar sem dificuldade | Todos navegaram sem dificuldade; 1 participante identificou problema de responsividade ao acessar a seção |
+| 2 | Preencher os campos: local, categoria, quantidade e motivo | Preencher campos sem dificuldade | Maioria preencheu sem problemas; 1 participante sugeriu adicionar opção "Outros" no dropdown de motivo da morte |
+| 3 | Anexar foto de comprovação | Anexar imagem sem dificuldade | Todos conseguiram anexar foto; 2 participantes identificaram que o campo não aceita vídeos, apenas fotos |
+| 4 | Utilizar transcrição de voz e submeter o registro | Usar recurso de voz sem dificuldade | 5 participantes não conseguiram usar transcrição no iOS ou ficaram confusos com a presença de mais de um campo de transcrição |
+ 
+**Resultados Gerais:**
+ 
+| **Resultado** | **Quant. Usuários** | **%** |
+|---|---|---|
+| Conseguiu com sucesso | 5 | 45,5% |
+| Conseguiu com dificuldade | 5 | 45,5% |
+| Não conseguiu | 0 | 0% |
+| Não Testou | 1 | 9,1% |
+ 
+**Análise Técnica:**
+ 
+&ensp; A Tarefa 3 reforçou a questão da transcrição de voz em iOS, agora com maior incidência, 5 participantes encontraram dificuldades. Como já mencionado na análise da Tarefa 2, esse comportamento não impacta o uso real da aplicação, uma vez que o capataz operará com dispositivos Android. Adicionalmente, a presença de múltiplos campos de transcrição de voz no formulário de óbito estava gerando confusão sobre qual campo transcreve qual informação. A solução adotada foi consolidar a experiência de voz em um único campo, tornando o fluxo mais direto e menos ambíguo.
+ 
+&ensp; Também foi identificada uma limitação no campo de anexo: o sistema aceitava apenas imagens. Em contexto de campo pecuário, vídeos curtos e fotos diretas da câmera são formas práticas de registrar a evidência de um óbito. A solução implementada foi ampliar o suporte do campo de anexo para aceitar fotos da galeria, fotos tiradas diretamente pela câmera e vídeos, tornando o registro de comprovação mais flexível e adequado à realidade de uso em campo.
+ 
+&ensp; O Usuário Especialista não conseguiu identificar que o campo de relato do problema era obrigatório, reforçando a necessidade de marcadores visuais de obrigatoriedade já apontada na Tarefa 2. A correção foi aplicada com a adição de marcadores nos campos obrigatórios de ambos os formulários.
+
+**Tarefa 4 — Registro de Movimentação Offline e Sincronização Automática**
+ 
+**Enunciado:** *Suponha que você é um capataz em campo, em uma área sem sinal de internet, e precisa registrar a transferência de animais entre retiros. Utilize o sistema para criar esse registro mesmo sem conexão e verifique se ele é sincronizado automaticamente quando a internet voltar.*
+ 
+**Etapas, Expectativas e Ocorrências:**
+ 
+| **Etapa** | **Descrição** | **Expectativa** | **Ocorrências Consolidadas** |
+|---|---|---|---|
+| 1 | Com o dispositivo em modo offline, navegar até Registrar Transferência | Navegar sem dificuldade mesmo sem internet | Todos os participantes que realizaram a tarefa conseguiram navegar sem bugs ou dificuldades no modo offline |
+| 2 | Preencher os campos obrigatórios | Preencher campos sem dificuldade | Todos preencheram com sucesso |
+| 3 | Confirmar o registro e verificar indicador de "Pendente sincronização" | Criar o registro e visualizar o banner de pendência | Maioria criou o registro com sucesso; 2 participantes observaram um delay perceptível na confirmação; 1 participante conseguiu criar o registro mas encontrou problema na etapa seguinte |
+| 4 | Retornar ao modo online e sincronizar o registro | Sincronização automática sem dificuldades | 1 participante não conseguiu realizar a sincronização; os demais sincronizaram sem problemas |
+ 
+**Resultados Gerais:**
+ 
+| **Resultado** | **Quant. Usuários** | **%** |
+|---|---|---|
+| Conseguiu com sucesso | 8 | 72,7% |
+| Conseguiu com dificuldade | 0 | 0% |
+| Não conseguiu | 1 | 9,1% |
+| Não Testou | 2 | 18,2% |
+ 
+**Análise Técnica:**
+ 
+&ensp; A Tarefa 4 apresentou resultados majoritariamente positivos, validando o funcionamento do mecanismo offline-first como o principal diferencial técnico da PecSync. Oito de nove participantes que realizaram a tarefa completaram o fluxo com sucesso, incluindo o Usuário Especialista, o que indica que a arquitetura PWA está funcional e compreensível para diferentes perfis.
+ 
+&ensp; A falha isolada de 1 participante na etapa de sincronização foi investigada pela equipe e atribuída a um estado inconsistente do dispositivo utilizado durante o teste, sem indicação de bug reproduzível no sistema. O delay perceptível relatado por 2 participantes motivou a adição de um indicador de progresso mais explícito durante a sincronização, aprimorando o feedback visual do processo.
+ 
+&ensp; A ausência dos Usuários Finais do Domínio nesta tarefa é uma lacuna a ser considerada: por não terem validado o fluxo offline, não foi possível coletar a percepção do Gerente e do Supervisor sobre o mecanismo mais crítico para o perfil do capataz em campo.
+
+**Tarefa 5 — Abertura de Chamado de Manutenção**
+ 
+**Enunciado:** *Suponha que você é um capataz e identificou um grande buraco na cerca do retiro. Utilize o sistema para abrir um chamado de manutenção descrevendo o problema e, em seguida, verifique se o chamado foi registrado corretamente.*
+ 
+**Etapas, Expectativas e Ocorrências:**
+ 
+| **Etapa** | **Descrição** | **Expectativa** | **Ocorrências Consolidadas** |
+|---|---|---|---|
+| 1 | Navegar até a seção de Chamados | Localizar a seção sem dificuldade | 8 participantes encontraram dificuldade porque a seção de chamados não possui aba própria e está integrada à tela de tarefas; 3 participantes não encontraram problema |
+| 2 | Selecionar a opção de novo chamado e preencher título e descrição | Preencher os campos sem dificuldade | Após localizar a seção, todos os participantes conseguiram preencher os campos corretamente |
+| 3 | Confirmar o envio do chamado | Enviar sem dificuldade | 1 participante não conseguiu identificar quais campos eram obrigatórios; os demais confirmaram sem problema |
+| 4 | Verificar o chamado na lista com status inicial | Verificar o registro com facilidade | Todos conseguiram verificar o chamado após a criação |
+ 
+**Resultados Gerais:**
+ 
+| **Resultado** | **Quant. Usuários** | **%** |
+|---|---|---|
+| Conseguiu com sucesso | 3 | 27,3% |
+| Conseguiu com dificuldade | 8 | 72,7% |
+| Não conseguiu | 0 | 0% |
+ 
+**Análise Técnica:**
+ 
+&ensp; A Tarefa 5 foi a que apresentou maior incidência de dificuldade entre todas as tarefas avaliadas: oito de onze participantes encontraram problemas na navegação inicial, e esse problema foi consistente entre todos os perfis, incluindo o Usuário Especialista e o Usuário Final do Domínio. O padrão é claro: a ausência de uma entrada de navegação dedicada para chamados de manutenção violava o princípio de reconhecimento em vez de recordação das heurísticas de Nielsen, o usuário precisava descobrir por conta própria que os chamados estavam subordinados à tela de tarefas, ao invés de encontrá-los em um ponto de acesso previsível.
+ 
+&ensp; A solução implementada foi a criação de uma aba própria para chamados na navegação principal do capataz, separando visualmente os dois conceitos que têm natureza distinta: tarefas são atividades programadas delegadas pelo supervisor, enquanto chamados são ocorrências reportadas pelo capataz. Essa separação facilita a descoberta e reflete a diferença semântica entre os dois tipos de interação do usuário com o sistema.
+
+**Tarefa 6 — Criação de Tarefa Operacional pelo Supervisor**
+ 
+**Enunciado:** *Suponha que você é um supervisor e precisa designar uma atividade de vacinação para o Retiro Aroeira, com prioridade alta, a ser realizada amanhã. Utilize o sistema para cadastrar essa tarefa.*
+ 
+**Etapas, Expectativas e Ocorrências:**
+ 
+| **Etapa** | **Descrição** | **Expectativa** | **Ocorrências Consolidadas** |
+|---|---|---|---|
+| 1 | Acessar a aplicação pelo fluxo de Supervisor (nome e senha) | Fazer login sem dificuldade | Todos acessaram sem dificuldade; 2 participantes confundiram o rótulo "Supervisor" com um botão clicável, quando o botão correto era "Continuar" |
+| 2 | Navegar até "Designar tarefas" e selecionar criar nova tarefa | Localizar a seção com facilidade | Todos navegaram sem dificuldades para encontrar o campo de tarefas |
+| 3 | Preencher título, descrição, data, prioridade e retiro | Preencher o formulário sem dificuldade | Todos preencheram os campos sem dificuldade |
+| 4 | Salvar a tarefa e verificar a listagem | Tarefa criada e visível com dados corretos | 5 participantes ficaram confusos ao preencher o campo "Status" na criação da tarefa; 1 participante também encontrou dificuldade para fechar o banner de detalhes da tarefa |
+ 
+**Resultados Gerais:**
+ 
+| **Resultado** | **Quant. Usuários** | **%** |
+|---|---|---|
+| Conseguiu com sucesso | 4 | 36,4% |
+| Conseguiu com dificuldade | 7 | 63,6% |
+| Não conseguiu | 0 | 0% |
+ 
+**Análise Técnica:**
+ 
+&ensp; A Tarefa 6 apresentou dois problemas distintos. O primeiro foi um problema de affordance na tela de login do Supervisor: o rótulo textual "Supervisor" estava sendo interpretado como elemento interativo por 2 participantes, quando na verdade o botão de avanço era "Continuar". A hierarquia visual da tela foi revisada para tornar o botão de ação mais proeminente em relação aos demais elementos, eliminando a ambiguidade.
+ 
+&ensp; O segundo problema, mais frequente, era a presença do campo "Status" no formulário de criação de tarefas. Para o usuário, o status de uma tarefa recém-criada deveria ser implicitamente "Em aberto" ou "Pendente", não um campo a ser preenchido ativamente. A solução adotada foi remover o campo "Status" do formulário de criação e atribuí-lo automaticamente, deixando sua edição disponível apenas na visualização ou edição posterior da tarefa.
+
+**Tarefa 7 — Consulta e Exportação de Dados do Rebanho**
+ 
+**Enunciado:** *Suponha que você é um supervisor e precisa analisar as movimentações de rebanho do mês atual e exportar esses dados para uma análise externa. Utilize o sistema para filtrar os dados por tipo de registro e período e realizar a exportação.*
+ 
+**Etapas, Expectativas e Ocorrências:**
+ 
+| **Etapa** | **Descrição** | **Expectativa** | **Ocorrências Consolidadas** |
+|---|---|---|---|
+| 1 | Acessar o painel de Dados do Rebanho/Relatórios | Acessar o painel sem dificuldade | Todos os participantes acessaram o painel sem dificuldades |
+| 2 | Aplicar filtros por tipo de registro e intervalo de datas | Aplicar filtros sem dificuldade | Todos conseguiram aplicar os filtros corretamente |
+| 3 | Verificar se os dados são atualizados conforme os filtros | Visualizar os dados filtrados | Todos visualizaram os registros corretamente após a aplicação dos filtros |
+| 4 | Exportar os dados e verificar o arquivo gerado | Exportar sem dificuldade e validar o conteúdo | Todos exportaram com sucesso e os dados do arquivo corresponderam aos filtros aplicados |
+ 
+**Resultados Gerais:**
+ 
+| **Resultado** | **Quant. Usuários** | **%** |
+|---|---|---|
+| Conseguiu com sucesso | 11 | 100% |
+| Conseguiu com dificuldade | 0 | 0% |
+| Não conseguiu | 0 | 0% |
+ 
+**Análise Técnica:**
+ 
+&ensp; A Tarefa 7 foi a única entre as sete avaliadas em que todos os participantes, sem exceção, concluíram com sucesso e sem dificuldades relatadas. Esse resultado valida o fluxo de consulta e exportação de dados como o ponto de maior maturidade de usabilidade da aplicação na Sprint 5. A interface de filtros e o mecanismo de geração do arquivo de exportação mostraram-se intuitivos para perfis técnicos e não técnicos, incluindo os Usuários Finais do Domínio.
+ 
+&ensp; O resultado positivo desta tarefa é especialmente relevante porque o fluxo de exportação é voltado ao perfil do Gerente e do Supervisor, usuários que tomam decisões com base nos dados consolidados. A confirmação de que esse fluxo funciona corretamente para todos os perfis testados, incluindo o Gerente da BrPec, indica que a entrega de valor central da PecSync para a camada gerencial está adequadamente implementada.
+
+**Consolidação dos Resultados**
+
+&ensp; A análise consolidada das sete tarefas avaliadas revela um panorama heterogêneo de usabilidade, com desempenhos que variam significativamente conforme a complexidade do fluxo e a clareza da arquitetura de informação da interface. O gráfico a seguir sintetiza as taxas de sucesso por tarefa, distribuídas entre as categorias Sucesso, Com dificuldade, Não conseguiu e Não testou:
+
+<div align="center">
+  <sup>Figura 86 – Gráfico de taxa de sucesso por tarefa.</sup>
+  <br>
+  <img src="../assets/documentação/design/testes/grafico-taxasucesso.png" width="70%" alt="Taxa de Sucesso por Tarefa">
+  <br>
+  <sup>Fonte: Próprios autores (2026).</sup>
+</div>
+
+&ensp; Os problemas identificados em cada tarefa foram mapeados segundo as heurísticas de Nielsen, permitindo identificar quais princípios de usabilidade foram mais sistematicamente violados ao longo da avaliação. As heurísticas com maior incidência de violações foram H5 (Prevenção de erros), H6 (Reconhecimento ao invés de memorização) e H4 (Consistência e padrões), concentradas especialmente nas tarefas T1, T2, T5 e T6. O mapa de calor a seguir detalha essa distribuição por tarefa:
+
+<div align="center">
+  <sup>Figura 87 – Mapa de calor sobre as heurísticas de Nielsen violadas por tarefa.</sup>
+  <br>
+  <img src="../assets/documentação/design/testes/grafico-heuristicas.png" width="70%" alt="Heurísticas de Nielsen violadas por tarefa">
+  <br>
+  <sup>Fonte: Próprios autores (2026).</sup>
+</div>
+
+&ensp; Em conjunto, os resultados dos testes de guerrilha indicam que a PecSync apresenta fluxos consolidados e bem recebidos pelos participantes, com destaque para a exportação de dados (T7) e o mecanismo offline (T4), ao mesmo tempo em que evidenciam oportunidades de melhoria concentradas na navegação e na comunicação de estado da interface, aspectos que foram endereçados pelas correções implementadas ao longo do sprint. Os registros completos de cada sessão, incluindo observações individuais por participante, estão disponíveis na [Planilha de Testes de Guerrilha](https://docs.google.com/spreadsheets/d/1rDXxQuIgAD-QPmQsjqmhyQoaBSl0BHPTpAvD6X148rQ/edit?usp=sharing)
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
+&ensp; O questionário System Usability Scale (SUS) é aplicado com o objetivo de mensurar, de forma quantitativa, a percepção de usabilidade dos usuários que testaram o sistema. O SUS é uma escala padronizada criada por John Brooke em 1986, amplamente utilizada na indústria por equilibrar rigor científico com simplicidade de aplicação, avaliando três critérios centrais: efetividade (se os usuários conseguem completar seus objetivos), eficiência (quanto esforço é necessário para isso) e satisfação (se a experiência foi agradável).
 
-*Posicione aqui o relatório dos testes SUS realizados.*
+&ensp; O questionário é composto por 10 afirmações, cada uma respondida em uma escala Likert de 1 (Discordo Totalmente) a 5 (Concordo Totalmente). Cinco afirmações são formuladas de maneira positiva e cinco de maneira negativa, alternadas propositalmente para evitar respostas automáticas (viés de aquiescência).
 
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+&ensp; Para o teste da PecSync, o formulário foi aplicado a 9 participantes que utilizaram o sistema e, em seguida, responderam o questionário.
+
+#### 5.2.2.1 Metodologia do cálculo
+
+&ensp; Cada participante recebe uma pontuação calculada em quatro passos: Nas perguntas ímpares (1, 3, 5, 7 e 9, as positivas), subtrai-se 1 da pontuação dada pelo usuário; nas pares (2, 4, 6, 8 e 10, as negativas), subtrai-se de 5 a pontuação dada. Por exemplo, se o usuário atribui 3, o cálculo será 5 - 3 = 2. Somando os dez valores resultantes chega-se a uma pontuação bruta de até 40 pontos, que multiplicada por $2,5$ vira a nota final do participante, numa escala de 0 a 100. Repetimos essa conta para os 9 participantes e a pontuação da PecSync é a média simples entre as 9 notas.
+
+&ensp; No entanto, o número isolado não diz muita coisa sem um ponto de comparação. A literatura aponta 68 como a média geral do SUS: ficar abaixo disso já é sinal de que a usabilidade precisa de atenção, e abaixo de 50 o problema deixa de ser "atenção" e passa a ser prioridade. Para ganhar mais granularidade, também classificamos cada nota numa escala de A a F: 
+- **A**: 80,3 ou mais (excelente)
+- **B/C**: fica entre 68 e 80,2 (boa, acima da média)
+- **D**: entre 51 e 67,9 (aceitável, porém abaixo da média)
+- **F**: 50 ou menos (ruim, com problemas sérios)
+
+#### 5.2.2.2 Resultados
+
+&ensp; A pontuação média do sistema PecSync foi de 77.8 pontos, valor superior à média de referência da literatura (68 pontos), o que indica uma percepção de usabilidade boa e acima da média do mercado. O gráfico a seguir resume as pontuações médias atribuídas a cada pergunta no teste SUS, permitindo visualizar de forma mais clara como as respostas se distribuíram entre os diferentes itens analisados.
+
+<div align="center">
+  <sup>Figura 88 –Gráfico perguntas x score avaliadas no teste SUS.</sup>
+  <br>
+  <img src="../assets/documentação/design/testes/grafico-tarefas.png" width="70%" alt="Gráfico perguntas x score avaliadas no teste SUS">
+  <br>
+  <sup>Fonte: Próprios autores (2026).</sup>
+</div>
+
+&ensp; Já o próximo gráfico apresenta a distribuição da média das respostas entre os participantes, ajudando a identificar o comportamento geral do grupo e analisar a consistência das avaliações registradas.
+
+<div align="center">
+  <sup>Figura 89 – Gráfico de participantes x scores no teste SUS.</sup>
+  <br>
+  <img src="../assets/documentação/design/testes/grafico-participantes.png" width="70%" alt="Gráfico de participantes x scores no teste SUS">
+  <br>
+  <sup>Fonte: Próprios autores (2026).</sup>
+</div>
+
+#### 5.2.2.3 Conclusões
+
+Os resultados do SUS indicam que a PecSync já apresenta uma percepção geral positiva de usabilidade, estando 10 pontos acima da média de referência. Do mesmo modo, o valor obtido também evidencia que a experiência ainda pode ser refinada em aspectos específicos do fluxo. Em especial, as respostas das questões do questionário apontam que os pontos que mais pesam na avaliação estão ligados à confiança na interface, à sensação de complexidade em algumas etapas e à necessidade de tornar os caminhos de uso mais claros e previsíveis. Isso mostra que o principal próximo passo é melhorar a aparência da solução e revisar os fluxos que podem gerar dúvida ou esforço desnecessário, reduzindo a carga cognitiva do usuário e fortalecendo a sensação de segurança durante o uso. 
+
+Assim, o teste não só valida a proposta da PecSync como também ajuda a mapear com mais precisão quais pontos da experiência precisam evoluir para sustentar uma adoção mais fluida no contexto operacional.
+
+### 5.5.3. Pontos de Melhoria
+
+&ensp; A partir dos testes de usabilidade descritos acima, foram levantados diversos pontos de melhoria na PecSync. Cada ponto foi classificado quanto à sua prioridade, seguindo a escala de severidade de Nielsen: **0 - Sem Importância** (não afeta a operação; não é considerado um problema de usabilidade), **1 - Cosmético** (não há necessidade imediata de correção, a menos que haja tempo disponível), **2 - Simples** (problema de baixa prioridade, mas deve ser reparado), **3 - Grave** (problema de alta prioridade, deve ser reparado) e **4 - Catastrófico** (crítico, deve ser reparado antes da disponibilização do produto).
+
+| Descrição | Prioridade |
+|---|---|
+| Remover o bloco de confirmação da função do usuário na tela de login | Catastrófico |
+| Substituir a aba "Perfil" pela aba "Chamados" e remover o acesso a chamados de dentro da aba "Tarefas" | Catastrófico |
+| Adicionar indicador de asterisco (*) nos campos obrigatórios dos formulários de criação de registros, tarefas e chamados | Grave |
+| Aprimorar a seção de histórico de registros, limitando a exibição a 10 ou 15 registros por página | Grave |
+| Reduzir o formulário de óbito para um único campo de texto, eliminando a duplicidade existente | Grave |
+| Adicionar opção de exibir/ocultar a senha (ícone de "olho") nos campos de autenticação | Grave |
+| Remover o campo "status" do formulário de criação de tarefa | Grave |
+| Adicionar o filtro por retiro na exportação de relatórios, além de atalhos de período como "últimos 7 dias" e "últimos 30 dias" | Grave |
+| Exibir os campos de retiro de origem e destino ao selecionar o tipo "saída/entrada interna" em movimentação, em conformidade com a modelagem do banco de dados | Simples |
+| Tornar a logo da PecSync clicável em todas as interfaces, redirecionando para a página inicial | Simples |
+| Converter o campo de motivo do óbito de seleção única para uma lista de seleção múltipla (checklist) | Simples |
+| Corrigir o modal de detalhes da tarefa, que não fecha ao ser arrastado para baixo | Simples |
+| Permitir o cadastro de mais de uma categoria de gado, com suas respectivas quantidades, nos registros de nascimento, morte e transferência | Simples |
+| Renomear o termo "movimentação" para "transferência" na interface de manejo | Cosmético |
+| Renomear o termo "óbito" para "morte" na interface de manejo | Cosmético |
+| Aprimorar o layout da aba de manejo, padronizando o tamanho dos ícones e o espaçamento entre os elementos | Cosmético |
+| Padronizar a nomenclatura das caixas de texto livre para sempre "observação" | Cosmético |
+| Substituir o símbolo utilizado para representar óbito, atualmente associado visualmente ao ícone do PIX | Sem importância |
+| Remover o horário e os ícones exibidos no canto superior direito das interfaces administrativas | Sem importância |
+
+&ensp; Todos os pontos de melhoria listados acima foram testados e implementados pela equipe ao longo da sprint 5.
+
+# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing 
 
 ## 6.1 Resumo Executivo
 
@@ -4139,7 +4467,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 &ensp; Diante desse problema, foi proposta a PecSync, uma aplicação web voltada à centralização da gestão de tarefas operacionais, chamados de infraestrutura e do registro de eventos zootécnicos, como nascimentos, mortes, transferências. A solução foi concebida considerando as condições reais da operação no campo, incluindo a limitação de conectividade em áreas rurais e a necessidade de uso por diferentes perfis de usuários, como capatazes, supervisores, gerentes e equipe de infraestrutura.
 
-&ensp;  O principal diferencial da PecSync é o funcionamento offline com sincronização posterior, que permite o uso contínuo mesmo em áreas rurais com conectividade limitada. Como diferenciais complementares, destacam-se o registro digital de informações diretamente na origem, o envio de evidências por texto, imagem e vídeo, o acompanhamento das informações por supervisores e a exportação de relatórios em formatos estruturados, como CSV/Excel. Além disso, a aplicação busca reduzir o retrabalho, ampliar a confiabilidade dos dados e melhorar a comunicação entre campo e escritório.
+&ensp;  O principal diferencial da PecSync é o funcionamento offline com sincronização posterior, que permite o uso contínuo mesmo em áreas rurais com conectividade limitada. Como diferenciais complementares, destacam-se o registro digital de informações diretamente na origem, o envio de evidências por texto, imagens e vídeo, o acompanhamento das informações por supervisores e a exportação de relatórios em formatos estruturados, como CSV/Excel. Além disso, a aplicação busca reduzir o retrabalho, ampliar a confiabilidade dos dados e melhorar a comunicação entre campo e escritório.
 
 &ensp; A PecSync busca modernizar o fluxo informacional da BrPec, fortalecer a rastreabilidade do rebanho, melhorar a eficiência operacional e sustentar a tomada de decisão gerencial com base em dados organizados, acessíveis e confiáveis.
 
@@ -4226,7 +4554,7 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 &ensp; O Business Model Canvas da PecSync foi elaborado considerando que a solução, no estágio atual, é mais adequada a um modelo de venda corporativa e implantação assistida do que a um SaaS de autosserviço. A aplicação foi desenvolvida a partir do contexto da BrPec, mas o problema observado não é exclusivo da parceira: fazendas e grupos pecuários com múltiplos retiros, equipes distribuídas e registros manuais enfrentam dificuldades parecidas para consolidar informações de campo. Por isso, o modelo considera venda direta, configuração da operação, treinamento dos usuários e expansão gradual conforme a adesão da fazenda. Os nove blocos são apresentados a seguir.
 
 <div align="center">
-  <sup>Figura 86 – Imagem do Business Model Canvas.</sup>
+  <sup>Figura 90 – Imagem do Business Model Canvas.</sup>
   <br>
   <img src="../assets/documentação/negócios/business_model_canvas.png" width="100%" alt="Imagem do Business Model Canvas.">
   <br>
@@ -4303,13 +4631,61 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 &ensp; Em uma segunda fase, voltada à expansão para outras operações agropecuárias, a estratégia priorizará três frentes. A primeira consiste em parcerias com fazendas de médio e grande porte interessadas em digitalizar sua gestão operacional. A segunda envolve a participação em eventos de tecnologia para o agronegócio, como a AgroBrasília, que em sua edição de 2025 reuniu 564 expositores, 188 mil visitantes e movimentou R$ 5,1 bilhões em negócios<sup>[45](#ref45)</sup>, consolidando-se como uma das principais vitrines de inovação do setor e representando uma oportunidade estratégica para apresentação da PecSync a decisores do segmento pecuário. A terceira frente contempla marketing de conteúdo com materiais sobre rastreabilidade, eficiência operacional e transformação digital na pecuária, direcionados a gestores e produtores rurais por meio de canais digitais.
 
-# <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
+# <a name="c7"></a>7. Conclusões e trabalhos futuros 
 
-*Escreva de que formas a solução da aplicação web atingiu os objetivos descritos na seção 2 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral.*
+&ensp; Este capítulo apresenta as conclusões do projeto PecSync, desenvolvido em parceria com a BrPec Agropecuária S.A. ao longo das cinco sprints do módulo. A seção está organizada em quatro partes: o alcance dos objetivos definidos na seção 2, os pontos fortes da solução construída, as melhorias identificadas e implementadas durante a Sprint 5 e os planos de ação para trabalhos futuros. Em conjunto, essas partes oferecem uma visão consolidada do que foi entregue, do que foi aprimorado ao longo do desenvolvimento e do caminho natural de evolução da plataforma em um cenário de uso real na BrPec.
 
-*Relacione os pontos de melhorias evidenciados nos testes com planos de ações para serem implementadas. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para ações futuras*
+## 7.1. Alcance dos objetivos
 
-*Relacione também quaisquer outras ideias que o grupo tenha para melhorias futuras*
+&ensp; A PecSync foi desenvolvida em parceria com a BrPec Agropecuária S.A. em torno de sete objetivos principais: eliminar o gargalo das boletas de papel, substituir registros manuais por digitais eliminando o retrabalho de redigitação em planilhas, garantir funcionamento offline para manter a operação em áreas rurais com conectividade limitada, assegurar a rastreabilidade zootécnica de nascimentos, óbitos e transferências de forma auditável, integrar campo e escritório aproximando capatazes, supervisores e gerentes em um único fluxo informacional, promover a inclusão digital atendendo usuários com baixo letramento tecnológico e, por fim, viabilizar a exportação gerencial em CSV/Excel compatível com o layout já utilizado pela BrPec.
+
+&ensp; A solução atingiu esses objetivos por três caminhos principais. O primeiro foi a centralização: toda a operação, do registro no campo até a análise gerencial, acontece dentro de uma única plataforma web, com interfaces distintas para cada perfil de usuário. Isso elimina a fragmentação causada pelas boletas e planilhas paralelas, tornando o fluxo rastreável de ponta a ponta e endereçando diretamente os objetivos de digitalização, rastreabilidade zootécnica e integração entre campo e escritório. 
+
+&ensp; O segundo foi o funcionamento offline com sincronização via PWA: mesmo sem conexão, o capataz registra nascimentos, óbitos e transferências normalmente, e os dados são enviados ao servidor de forma automática quando a rede é restabelecida, com mecanismo de idempotência que evita duplicações, resolvendo o objetivo de continuidade operacional em áreas rurais com conectividade limitada. 
+
+&ensp; O terceiro foi a digitalização completa orientada ao usuário de campo: a interface do capataz foi desenvolvida com login sem senha, botões de grande área de toque e listas suspensas em vez de campos de texto livre, reduzindo a barreira de adoção para usuários com baixo letramento digital e garantindo que a inclusão digital aconteça de fato na origem dos dados. Do lado gerencial, o painel consolidado com exportação direta em XLSX fecha o ciclo, eliminando o retrabalho de redigitação e entregando à gestão uma base de dados confiável para a tomada de decisão sobre o rebanho.
+
+## 7.2. Pontos fortes da solução
+
+&ensp; Um dos principais pontos fortes da PecSync é a centralização de todo o fluxo operacional em uma única plataforma web. Antes da solução, as informações percorriam um caminho longo e fragmentado: o capataz anotava em papel, a boleta era transportada fisicamente até o escritório e os dados eram redigitados manualmente em planilhas, com alto risco de perda e erro a cada etapa. Com a PecSync, esse caminho é substituído por um fluxo digital contínuo, no qual o registro nasce no campo e chega ao painel gerencial sem nenhuma transcrição intermediária, tornando a informação rastreável de ponta a ponta.
+
+&ensp; Esse fluxo só é possível graças ao funcionamento offline com sincronização via PWA, que representa o diferencial técnico central da solução. Como os retiros da BrPec podem estar a até 70 km da sede com conectividade limitada, a aplicação foi construída para operar sem internet e sincronizar os dados assim que a rede for restabelecida. O mecanismo garante que nenhum registro seja duplicado ou perdido nesse processo, resolvendo diretamente o problema de isolamento geográfico que tornava o modelo de boletas inevitável.
+
+&ensp; Para que esse fluxo funcione na prática, a interface foi desenvolvida com atenção ao perfil real dos usuários de campo. O capataz, que representa o ponto mais crítico de entrada de dados no sistema, acessa a aplicação sem senha, navega por botões de grande área de toque, seleciona informações em listas suspensas e registra uma ocorrência em poucos passos. Essa escolha de design reduz a barreira de adoção para usuários com baixo letramento digital e garante que a digitalização aconteça de fato na origem, e não apenas no escritório.
+
+&ensp; Do outro lado do fluxo, supervisores e gerentes se beneficiam de painéis consolidados e da exportação direta de relatórios em formato XLSX, sem qualquer redigitação. Essa funcionalidade substitui o processo que representava o maior gargalo administrativo da BrPec e entrega à gestão uma base de dados confiável para apoiar decisões sobre o rebanho. Por fim, o banco de dados foi modelado de forma modular e escalável, o que posiciona a solução para absorver a expansão planejada do rebanho e uma eventual extensão para a área agrícola da empresa sem necessidade de reestruturação.
+
+## 7.3. Melhorias implementadas 
+
+&ensp; Ao longo da Sprint 5, as melhorias identificadas e incorporadas organizaram-se em quatro frentes principais: interface geral, registros zootécnicos, painel administrativo e segurança.
+
+&ensp; Na interface geral, os ajustes reduziram a fricção de acesso e navegação para todos os perfis. A remoção de etapas desnecessárias no login, a adição de sinalizações visuais nos campos obrigatórios e pequenas correções de convenção, como a logo clicável e o ícone de visualização de senha,tornaram a experiência mais alinhada ao comportamento esperado pelos usuários, especialmente em dispositivos móveis.
+
+&ensp; Nos registros zootécnicos, as correções endereçaram inconsistências entre a interface e o banco de dados e padronizaram o vocabulário da aplicação ao utilizado pela equipe de campo da BrPec. A conversão do campo de motivo de morte para checklist e a reorganização da navegação do capataz foram os ajustes de maior impacto direto na qualidade dos dados registrados.
+
+&ensp; No painel administrativo, as melhorias concentraram-se na usabilidade das interfaces de supervisor e gerente. A ampliação dos filtros de exportação e a adição de atalhos de período reduziram o tempo necessário para gerar os relatórios mais frequentes, enquanto a paginação do histórico de registros melhorou o desempenho da listagem em dispositivos móveis.
+
+&ensp; Por fim, a implementação da autenticação baseada em JWT encerrou a única pendência técnica remanescente da versão anterior, completando a camada de segurança da aplicação e garantindo que apenas perfis autorizados acessem as operações específicas da API.
+
+## 7.4. Trabalhos futuros
+
+&ensp; Pensando em um cenário de produção real na BrPec, cinco frentes técnicas se destacam como evoluções naturais da solução: segurança, desempenho, atualização de dependências, cobertura de testes e expansão funcional para a área agrícola. A primeira diz respeito à segurança: embora a autenticação com JWT tenha sido implementada na Sprint 5, evoluções como refresh tokens, controle de sessões simultâneas e revogação de tokens seriam recomendáveis em um ambiente de produção, tornando o acesso à plataforma ainda mais seguro especialmente para supervisores e gerentes, que lidam com dados sensíveis do rebanho e relatórios estratégicos.
+
+&ensp; A segunda frente envolve otimização de desempenho. Com a expansão planejada do rebanho e o crescimento do volume de registros ao longo do tempo, consultas que hoje respondem rapidamente podem se tornar gargalos. A revisão das queries mais frequentes, a adoção de paginação server-side nas listagens e estratégias de cache para os dados consolidados do dashboard garantiriam que a aplicação mantenha o desempenho mesmo com o crescimento da operação.
+
+&ensp; A terceira frente trata da atualização contínua de dependências e refatoração do código. À medida que a aplicação evolui, manter as bibliotecas e frameworks, Node.js, Fastify, PostgreSQL e as dependências do frontend, atualizados é essencial para preservar a segurança e aproveitar melhorias de desempenho introduzidas pelas novas versões. O estabelecimento de um ciclo regular de revisão de dependências, priorizando correções de vulnerabilidades e refatorações pontuais, manteria o código alinhado às boas práticas da engenharia de software ao longo do tempo.
+
+&ensp; As duas outras frentes de evolução dizem respeito à cobertura de testes e à expansão funcional da plataforma. Em relação aos testes, embora a suíte atual cubra os principais fluxos do backend, seria recomendável ampliar a cobertura para incluir testes end-to-end que simulem o fluxo completo do usuário, desde o registro offline pelo capataz até a visualização consolidada no painel gerencial, garantindo maior confiabilidade em cenários de uso real e facilitando a detecção de regressões à medida que a aplicação evolui.
+
+&ensp; Por fim, a arquitetura modular do banco de dados e dos componentes de frontend foi desenvolvida de forma genérica, o que abre caminho natural para a extensão da PecSync à área agrícola da BrPec. Operações como gestão de tratores, controle de plantações e registro de insumos poderiam ser incorporadas à plataforma aproveitando a infraestrutura já construída, transformando a PecSync em uma solução de gestão integrada para toda a operação da fazenda, e não apenas para o setor pecuário.
+
+## 7.5. Considerações finais
+
+&ensp; A PecSync entregou uma solução digital integrada para a BrPec, conectando o registro de informações em campo à análise gerencial em um único fluxo rastreável. Ao longo das sprints, os requisitos definidos em conjunto com a empresa foram implementados e refinados, resultando em uma plataforma estável, segura e alinhada às necessidades operacionais da organização.
+
+&ensp; A solução proposta contribui diretamente para a redução do retrabalho causado pelo uso de boletas físicas, aumentando a confiabilidade dos dados, a rastreabilidade das informações e a agilidade na tomada de decisões. Além disso, o suporte ao funcionamento offline garante a continuidade das operações mesmo em ambientes com limitações de conectividade, característica essencial para a realidade dos retiros da BrPec.
+
+&ensp; Embora os objetivos principais do projeto tenham sido alcançados, foram identificadas oportunidades de evolução que podem ampliar ainda mais o valor gerado pela plataforma. Entre elas, destacam-se a expansão para novos processos do agronegócio, a incorporação de recursos avançados de Business Intelligence e a integração com outras ferramentas corporativas. Dessa forma, a PecSync estabelece uma base tecnológica sólida para apoiar o crescimento da BrPec e sua evolução em direção à Pecuária 4.0.
 
 # <a name="c8"></a>8. Referências 
 
@@ -4319,13 +4695,13 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 3. <a id="ref3"></a>AEGRO. Preço de fertilizantes: impactos e gestão no agronegócio. Disponível em: https://aegro.com.br/tags/preco-de-fertilizantes/. Acesso em: 27 abr. 2026.
 
-4. <a id="ref4"></a>ALURA. Guia prático de proto-personas e personas. [S. l.], 2021. Disponível em: https://www.alura.com.br/artigos/guia-pratico-de-proto-personas-e-personas. Acesso em: 26 abr. 2024.
+4. <a id="ref4"></a>ALURA. Guia prático de proto-personas e personas. [S. l.], 2021. Disponível em: https://www.alura.com.br/artigos/guia-pratico-de-proto-personas-e-personas. Acesso em: 26 abr. 2026.
 
 5. <a id="ref5"></a>BATALHA, M. O. (org.). Gestão Agroindustrial. 3. ed. São Paulo: Atlas, 2007.
 
 6. <a id="ref6"></a>BRPEC AGROPECUÁRIA S.A. TAPI - documento interno de levantamento de dados operacionais. [S. l.], 2026.
 
-7. <a id="ref7"></a>CARRETERO, S.; VUORIKARI, R.; PUNIE, Y. DigComp 2.1: The Digital Competence Framework for Citizens with eight proficiency levels and examples of use. Luxemburgo: Publications Office of the European Union, 2017. Disponível em: https://publications.jrc.ec.europa.eu/repository/handle/JRC106216. Acesso em: 24 maio 2024.
+7. <a id="ref7"></a>CARRETERO, S.; VUORIKARI, R.; PUNIE, Y. DigComp 2.1: The Digital Competence Framework for Citizens with eight proficiency levels and examples of use. Luxemburgo: Publications Office of the European Union, 2017. Disponível em: https://publications.jrc.ec.europa.eu/repository/handle/JRC106216. Acesso em: 24 maio 2026.
 
 8. <a id="ref8"></a>CEPEA. Indicadores de Preços: Bezerro e Boi Gordo. Piracicaba: ESALQ/USP, 2025. Disponível em: https://www.cepea.esalq.usp.br. Acesso em: 29 abr. 2026.
 
@@ -4339,11 +4715,11 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 13. <a id="ref13"></a>GFI. Proteínas Alternativas e o Futuro do Agro. São Paulo: The Good Food Institute Brasil, 2024. Disponível em: https://gfi.org.br. Acesso em: 29 abr. 2026.
 
-14. <a id="ref14"></a>GIBBONS, Sarah. Empathy Mapping: The First Step in Design Thinking. [S. l.]: Nielsen Norman Group, 2018. Disponível em: https://www.nngroup.com/articles/empathy-mapping/. Acesso em: 26 abr. 2024.
+14. <a id="ref14"></a>GIBBONS, Sarah. Empathy Mapping: The First Step in Design Thinking. [S. l.]: Nielsen Norman Group, 2018. Disponível em: https://www.nngroup.com/articles/empathy-mapping/. Acesso em: 26 abr. 2026.
 
 15. <a id="ref15"></a>HELMS, Marilyn M.; NIXON, Judy. Exploring the SWOT analysis - where are we now? A review of academic research from the last decade. Journal of Strategy and Management, [S. l.], p. 215-251, 2010. Disponível em: https://www.emerald.com/insight/content/doi/10.1108/17554251011064837/full/html. Acesso em: 24 abr. 2026.
 
-16. <a id="ref16"></a>HUBSPOT. O guia para criação de personas. [S. l.]: HubSpot, [2015]. Disponível em: https://cdn2.hubspot.net/hubfs/355484/Ebooks%20MKTC/O%20Guia%20para%20cria%C3%A7%C3%A3o%20de%20Personas.pdf. Acesso em: 26 abr. 2024.
+16. <a id="ref16"></a>HUBSPOT. O guia para criação de personas. [S. l.]: HubSpot, [2015]. Disponível em: https://cdn2.hubspot.net/hubfs/355484/Ebooks%20MKTC/O%20Guia%20para%20cria%C3%A7%C3%A3o%20de%20Personas.pdf. Acesso em: 26 abr. 2026.
 
 17. <a id="ref17"></a>IBGE. Pesquisa Trimestral do Abate de Animais. Rio de Janeiro: Instituto Brasileiro de Geografia e Estatística, 2025. Disponível em: https://www.ibge.gov.br. Acesso em: 29 abr. 2026.
 
@@ -4409,4 +4785,152 @@ Body: { eventos: EventoSync[] }   // cada evento segue o mesmo oneOf de POST /ap
 
 # <a name="c9"></a>Anexos
 
-*Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
+
+&ensp; A tabela a seguir reúne todos os anexos presentes neste documento, com seus respectivos números e títulos, para facilitar a localização dos elementos visuais e analíticos ao longo do texto.
+
+<div align="center">
+  <sup>Índice de Figuras e Quadros</sup>
+</div>
+
+| Tipo | Número | Título |
+|---|---|---|
+| Figura | 1 | 5 Forças de Porter |
+| Figura | 2 | Matriz SWOT |
+| Figura | 3 | Canvas proposta de valor |
+| Figura | 4 | Matriz de Risco |
+| Figura | 5 | Template da persona José Silva |
+| Figura | 6 | Mapa de empatia de José Silva |
+| Figura | 7 | Template da persona Maurício Gomes |
+| Figura | 8 | Mapa de empatia de Maurício Gomes |
+| Figura | 9 | Template da persona Rafael Lopes |
+| Figura | 10 | Mapa de empatia de Rafael Lopes |
+| Figura | 11 | Template da persona Antônio Oliveira |
+| Figura | 12 | Mapa de empatia de Antônio Oliveira |
+| Figura | 13 | Organização do Fluxo Arquitetural da PecSync |
+| Figura | 14 | Diagrama UML de casos de uso do sistema PecSync |
+| Figura | 15 | Diagrama de classes do domínio |
+| Figura | 16 | Diagrama de Classes Arquitetural |
+| Figura | 17 | Diagrama de Sequência 01 sobre registro zootécnico |
+| Figura | 18 | Diagrama de Sequência 02 sobre consulta e exportação de dados |
+| Figura | 19 | Diagrama de Sequência 03 sobre Abertura de Chamado |
+| Figura | 20 | Wireframe da interface de acesso mobile |
+| Figura | 21 | Wireframe do fluxo central do capataz em interface mobile |
+| Figura | 22 | Wireframe do registro zootécnico em interface mobile |
+| Figura | 23 | Wireframe da interface do Time de Infraestrutura em interface mobile |
+| Figura | 24 | Wireframe da interface de acesso desktop |
+| Figura | 25 | Wireframe do fluxo operacional em interface desktop |
+| Figura | 26 | Wireframe do fluxo de dados em interface desktop |
+| Figura | 27 | Paleta de cores primárias da PecSync |
+| Figura | 28 | Paleta de cores de texto da PecSync |
+| Figura | 29 | Paleta de cores de superfície da PecSync |
+| Figura | 30 | Paleta de cores de status da PecSync |
+| Figura | 31 | Resumo da paleta de cores da PecSync |
+| Figura | 32 | Estrutura da tipografia da PecSync |
+| Figura | 33 | Hierarquia de títulos da PecSync |
+| Figura | 34 | Textos da interface |
+| Figura | 35 | Tipografia funcional |
+| Figura | 36 | Ícones de navegação |
+| Figura | 37 | Ícones de navegação |
+| Figura | 38 | Ícones de ações |
+| Figura | 39 | Ícones de manejo |
+| Figura | 40 | Ícones de especificação |
+| Figura | 41 | Ícones de representação |
+| Figura | 42 | Imagem de retiro |
+| Figura | 43 | Imagem de comprovação de tarefa |
+| Figura | 44 | Imagem da tela de acesso e tela de login |
+| Figura | 45 | Imagem das telas principais |
+| Figura | 46 | Imagem das telas de escopo da tarefa e evidência da tarefa |
+| Figura | 47 | Imagem de registro de transferência, nascimento e morte |
+| Figura | 48 | Imagem de registro de evolução, dados de chamado e edição de registros |
+| Figura | 49 | Imagem de seleção de acesso e tela de login |
+| Figura | 50 | Imagem das telas principais |
+| Figura | 51 | Imagem das telas principais |
+| Figura | 52 | Imagem da tela de seleção de acesso |
+| Figura | 53 | Imagem da tela de login |
+| Figura | 54 | Imagem da tela de dashboard |
+| Figura | 55 | Imagem da tela de designar tarefas |
+| Figura | 56 | Imagem da tela de escopo da tarefa |
+| Figura | 57 | Imagem da tela de histórico de registros |
+| Figura | 58 | Imagem da tela de designar chamados |
+| Figura | 59 | Imagem da tela de escopo do chamado |
+| Figura | 60 | Imagem da tela de relatórios de rebanho |
+| Figura | 61 | Imagem da tela de dashboard |
+| Figura | 62 | Imagem da tela de relatórios de rebanho |
+| Figura | 63 | Modelo Entidade-Relacionamento Conceitual |
+| Figura | 64 | Diagrama de Entidade e Relacionamento |
+| Figura | 65 | Modelo relacional do banco de dados da PecSync |
+| Figura | 66 | Dados utilizados na consulta do banco de dados |
+| Figura | 67 | Imagem da primeira consulta SQL |
+| Figura | 68 | Dados utilizados na consulta do banco de dados |
+| Figura | 69 | Imagem do resultado após consulta SQL |
+| Figura | 70 | Dados utilizados na consulta do banco de dados |
+| Figura | 71 | Imagem do resultado após consulta SQL |
+| Figura | 72 | Dados utilizados na consulta do banco de dados |
+| Figura | 73 | Imagem do resultado após consulta SQL |
+| Figura | 74 | Dados utilizados na consulta do banco de dados |
+| Figura | 75 | Imagem do resultado após consulta SQL |
+| Figura | 76 | Documentação do sistema PecSync pelo Swagger |
+| Figura | 77 | Suíte de testes bem-sucedida |
+| Figura | 78 | Fluxo offline-first do PWA do capataz |
+| Figura | 79 | CT-UNI02 executado na ferramenta Postman |
+| Figura | 80 | CT-UNI04 executado na ferramenta Postman |
+| Figura | 81 | CT-UNI03 executado na ferramenta Postman |
+| Figura | 82 | CT-UNI07 executado na ferramenta Postman |
+| Figura | 83 | CT-UNI20 executado na ferramenta Postman |
+| Figura | 84 | Print do output de execução do Jest no terminal |
+| Figura | 85 | Print do relatório de cobertura no terminal |
+| Figura | 86 | Gráfico de taxa de sucesso por tarefa |
+| Figura | 87 | Mapa de calor sobre as heurísticas de Nielsen violadas por tarefa |
+| Figura | 88 | Gráfico de perguntas x score avaliadas no teste SUS |
+| Figura | 89 | Gráfico de participantes x scores no teste SUS |
+| Figura | 90 | Imagem do Business Model Canvas |
+| Quadro | 1 | Primeira User Story |
+| Quadro | 2 | INVEST — Primeira User Story |
+| Quadro | 3 | Segunda User Story |
+| Quadro | 4 | INVEST — Segunda User Story |
+| Quadro | 5 | Terceira User Story |
+| Quadro | 6 | INVEST — Terceira User Story |
+| Quadro | 7 | Quarta User Story |
+| Quadro | 8 | INVEST — Quarta User Story |
+| Quadro | 9 | Quinta User Story |
+| Quadro | 10 | INVEST — Quinta User Story |
+| Quadro | 11 | Sexta User Story |
+| Quadro | 12 | Sétima User Story |
+| Quadro | 13 | Oitava User Story |
+| Quadro | 14 | Nona User Story |
+| Quadro | 15 | Décima User Story |
+| Quadro | 16 | Décima Primeira User Story |
+| Quadro | 17 | Décima Segunda User Story |
+| Quadro | 18 | Décima Terceira User Story |
+| Quadro | 19 | Décima Quarta User Story |
+| Quadro | 20 | Requisitos Funcionais |
+| Quadro | 21 | Regras de Negócio |
+| Quadro | 22 | Requisitos Não Funcionais |
+| Quadro | 23 | Manifestação dos RNFs críticos nas visões do RM-ODP |
+| Quadro | 24 | Matriz RF → RN → Endpoint |
+| Quadro | 25 | Síntese das responsabilidades das camadas da arquitetura da PecSync |
+| Quadro | 26 | Rastreabilidade entre decisões arquiteturais e RNFs da PecSync |
+| Quadro | 27 | Relação entre atributos da ISO/IEC 25010 e decisões arquiteturais da PecSync |
+| Quadro | 28 | Elementos do minimundo do sistema PecSync |
+| Quadro | 29 | Rastreabilidade entre módulos arquiteturais, RFs, RNs e RNFs |
+| Quadro | 30 | Tabela de rastreabilidade RF → RNF → Diagrama |
+| Quadro | 31 | Quadro dos princípios SOLID descritos |
+| Quadro | 32 | Quadro dos princípios SOLID relacionados com o Repository Pattern |
+| Quadro | 33 | Quadro dos princípios SOLID relacionados com o Singleton Pattern |
+| Quadro | 34 | Quadro dos princípios SOLID relacionados com o Service Layer |
+| Quadro | 35 | Resumo dos padrões de projeto utilizados no backend |
+| Quadro | 36 | Tabela de rastreabilidade — Requisitos Funcionais × Tabelas da DER |
+| Quadro | 37 | Tabela das palavras reservadas e recursos SQL utilizados |
+| Quadro | 38 | Tabela das principais entidades e suas finalidades |
+| Quadro | 39 | Tabela de recursos avançados utilizados |
+| Quadro | 40 | Conectivos lógicos aplicados ao SQL |
+| Quadro | 41 | Lógica proposicional da consulta SQL de filtragem de chamados ativos pelo supervisor |
+| Quadro | 42 | Lógica proposicional da consulta SQL de exclusão de registro por prazo de competência pelo capataz |
+| Quadro | 43 | Lógica proposicional da consulta SQL de modificação de chamados de infraestrutura pelo supervisor |
+| Quadro | 44 | Lógica proposicional da consulta SQL de auditoria de tarefas por similaridade e negação de conclusão |
+| Quadro | 45 | Matriz de rastreabilidade |
+| Quadro | 46 | Endpoints implementados na primeira versão da aplicação |
+
+<div align="center">
+  <sup>Fonte: Próprios autores (2026).</sup>
+</div>

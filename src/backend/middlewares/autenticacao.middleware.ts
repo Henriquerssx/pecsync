@@ -13,6 +13,7 @@ export async function autenticarJwt(
     await request.jwtVerify();
   } catch {
     reply.status(401).send({ erro: 'Token invalido ou ausente' });
+    return;
   }
 }
 

@@ -210,7 +210,6 @@ export function buildApp() {
   // Injeção de dependências — registros
   const registrosRepository = new RegistrosRepository();
   const registrosService = new RegistrosService(registrosRepository);
-  const syncService = new SyncService(registrosService);
   const chamadosRepository = new ChamadosRepository();
   const chamadosService = new ChamadosService(chamadosRepository);
 
@@ -220,6 +219,7 @@ export function buildApp() {
 
   // Injeção de dependências — anexos (upload de evidências)
   const anexosService = new AnexosService();
+  const syncService = new SyncService(registrosService, anexosService);
 
   // Registra rotas de autenticação
   app.register(autenticacaoRoutes(autenticacaoService));

@@ -9,7 +9,7 @@
  *    camada PWA (Service Worker + IndexedDB).
  */
 import { apiFetch, getFormDataAsObject } from './api.js';
-import { logout, requireAuth } from './session.js';
+import { getAccessToken, logout, requireAuth } from './session.js';
 import { inferTipoMidia, uploadAnexo } from './mobile-media.js';
 
 /* ========================================================================== */
@@ -48,6 +48,7 @@ let callsSummaryState = [];
 let recordsState = [];
 let retreatsState = [];
 let selectedCall = null;
+let pendingRecordClientUuids = new Set();
 
 /* ========================================================================== */
 /* Utilitários                                                                */
@@ -117,8 +118,12 @@ async function enqueueOfflineMutation(url, options = {}) {
     ...body,
     client_uuid: body.client_uuid || createClientUuid(),
   };
+  if (resource === 'registros') {
+    payload.sincronizado = false;
+  }
 
   const db = await openOfflineQueue();
+  const accessToken = getAccessToken();
   await new Promise((resolve, reject) => {
     const tx = db.transaction(OFFLINE_STORE, 'readwrite');
     tx.objectStore(OFFLINE_STORE).put({
@@ -127,6 +132,7 @@ async function enqueueOfflineMutation(url, options = {}) {
       method: options.method || 'POST',
       url: path,
       body: payload,
+      authorization: accessToken ? `Bearer ${accessToken}` : null,
       created_at: new Date().toISOString(),
     });
     tx.oncomplete = resolve;
@@ -143,6 +149,45 @@ async function enqueueOfflineMutation(url, options = {}) {
     }[resource] || 'Ação salva localmente. Será enviada quando você sincronizar.',
     client_uuid: payload.client_uuid,
   };
+}
+
+async function listOfflineQueueItems() {
+  try {
+    const db = await openOfflineQueue();
+    const items = await new Promise((resolve, reject) => {
+      const tx = db.transaction(OFFLINE_STORE, 'readonly');
+      const request = tx.objectStore(OFFLINE_STORE).getAll();
+      request.onsuccess = () => resolve(request.result || []);
+      request.onerror = () => reject(request.error);
+    });
+    db.close();
+    return items;
+  } catch {
+    return [];
+  }
+}
+
+async function getPendingOfflineRecords() {
+  const items = await listOfflineQueueItems();
+  return items
+    .map((item) => item.body || item)
+    .filter((payload) => payload?.tipo && payload?.client_uuid)
+    .map((payload) => buildOptimisticRecord({ ...payload, sincronizado: false }));
+}
+
+function mergePendingRecords(records, pendingRecords) {
+  pendingRecordClientUuids = new Set(pendingRecords.map((record) => record.client_uuid || record.id).filter(Boolean));
+
+  const merged = new Map();
+  [...pendingRecords, ...records].forEach((record) => {
+    const key = record.client_uuid || record.id;
+    if (!key || merged.has(key)) {
+      return;
+    }
+    merged.set(key, pendingRecordClientUuids.has(key) ? { ...record, sincronizado: false } : record);
+  });
+
+  return [...merged.values()];
 }
 
 function setText(selector, value) {
@@ -507,6 +552,7 @@ try {
 
 let isOnline = navigator.onLine;
 let connectivityCheckInFlight = null;
+let connectivityPollId = null;
 let syncErrorMessage = null;
 
 // navigator.onLine só indica se existe uma interface de rede ativa, não se o
@@ -514,7 +560,7 @@ let syncErrorMessage = null;
 // o navegador diz "online", confirmamos com uma sondagem real ao backend.
 async function probeServerReachable() {
   try {
-    const response = await fetch(`/api?__pwa_probe=${Date.now()}`, {
+    const response = await fetch(`/api/health?__pwa_probe=${Date.now()}`, {
       method: 'HEAD',
       cache: 'no-store',
       signal: AbortSignal.timeout(1800),
@@ -551,11 +597,26 @@ function setOnlineState(online) {
 
   if (isOnline === online) {
     updateSyncStatus(online ? 'online' : 'offline');
+    scheduleConnectivityPolling();
     return;
   }
 
   isOnline = online;
   updateNetworkStatus();
+  scheduleConnectivityPolling();
+}
+
+function scheduleConnectivityPolling() {
+  if (connectivityPollId) {
+    window.clearTimeout(connectivityPollId);
+  }
+
+  const delay = isOnline ? 20000 : 3000;
+  connectivityPollId = window.setTimeout(() => {
+    syncOnlineState().catch(() => {
+      setOnlineState(false);
+    });
+  }, delay);
 }
 
 function updateNetworkStatus() {
@@ -597,7 +658,11 @@ function updateSyncStatus(state = isOnline ? 'online' : 'offline') {
   countElement.textContent = String(totalPending);
   countElement.hidden = totalPending === 0;
   if (actionButton) {
-    actionButton.hidden = totalPending === 0;
+    const shouldHideAction = offline || totalPending === 0;
+    actionButton.hidden = shouldHideAction;
+    actionButton.toggleAttribute('hidden', shouldHideAction);
+    actionButton.style.display = shouldHideAction ? 'none' : '';
+    actionButton.setAttribute('aria-hidden', String(shouldHideAction));
     actionButton.disabled = offline;
   }
 
@@ -851,13 +916,15 @@ function renderTaskGroups(tasks) {
 function recordCardHtml(record) {
   const meta = recordTypeMeta[record.tipo] || recordTypeMeta.nascimento;
   const quantidade = Number(record.quantidade);
+  const recordKey = record.client_uuid || record.id;
+  const isSynced = record.sincronizado !== false && !pendingRecordClientUuids.has(recordKey);
   return `
     <button class="mobile-record-card mobile-record-card--${meta.modifier}" type="button" data-open-record="${escapeHtml(record.id)}">
       <span class="mobile-record-card__icon mobile-svg-icon" aria-hidden="true">${iconSvg(meta.icon)}</span>
       <div class="mobile-record-card__content">
         <h3>${escapeHtml(meta.label)}</h3>
         <p>${escapeHtml(quantidade)} ${quantidade === 1 ? 'animal' : 'animais'} registrados${record.observacoes ? ` · ${escapeHtml(record.observacoes)}` : ''}</p>
-        <small>${escapeHtml(formatDate(record.data_registro))} · ${record.sincronizado ? 'Sincronizado' : 'Pendente'}</small>
+        <small>${escapeHtml(formatDate(record.data_registro))} · ${isSynced ? 'Sincronizado' : 'Pendente'}</small>
       </div>
       <span class="mobile-record-card__cta">Detalhes</span>
     </button>
@@ -1005,6 +1072,86 @@ function callAttachmentHtml(anexo) {
   return `<figure class="mobile-sheet__media"><figcaption>${nome}</figcaption><img src="${caminho}" alt="Anexo do chamado" loading="lazy"></figure>`;
 }
 
+function buildLocalRecordDetail(payload) {
+  const registro = {
+    id: payload.client_uuid,
+    client_uuid: payload.client_uuid,
+    tipo: payload.tipo,
+    quantidade: payload.quantidade,
+    observacoes: payload.observacoes,
+    data_registro: payload.client_created_at || payload.data_registro || new Date().toISOString(),
+    sincronizado: false,
+  };
+
+  const detalhe = payload.tipo === 'transferencia'
+    ? {
+      categoria: payload.categoria,
+      tipo_transferencia: payload.tipo_transferencia,
+      transporte: payload.transporte,
+    }
+    : {
+      categoria: payload.categoria,
+      motivo: payload.motivo,
+      observacao: payload.observacao,
+    };
+
+  const anexos = [payload.anexo, payload.anexo_audio].filter(Boolean);
+  return { registro, detalhe, anexos };
+}
+
+async function getPendingRecordDetail(recordId) {
+  const items = await listOfflineQueueItems();
+  const payload = items
+    .map((queueItem) => queueItem.body || queueItem)
+    .find((candidate) => (
+      candidate?.tipo &&
+      String(candidate.client_uuid || candidate.id) === String(recordId)
+    ));
+
+  return payload ? buildLocalRecordDetail(payload) : null;
+}
+
+function renderPendingRecordDetail(detail, title, chips, body) {
+  const { registro, detalhe, anexos } = detail;
+  const meta = recordTypeMeta[registro?.tipo] || recordTypeMeta.nascimento;
+  const quantidade = Number(registro?.quantidade);
+
+  title.textContent = meta.label;
+  chips.innerHTML = `
+    <span class="mobile-chip">${escapeHtml(quantidade)} ${quantidade === 1 ? 'animal' : 'animais'}</span>
+    <span class="mobile-chip">${escapeHtml(formatDate(registro?.data_registro))}</span>
+    <span class="mobile-chip mobile-chip--media">Pendente</span>
+  `;
+
+  const detailRows = [
+    recordDetailRow('Categoria', detalhe?.categoria ? formatLabel(detalhe.categoria) : ''),
+    recordDetailRow('Motivo', detalhe?.motivo),
+    recordDetailRow('Tipo de transferência', detalhe?.tipo_transferencia),
+    recordDetailRow('Transporte', detalhe?.transporte),
+    recordDetailRow('Observação da morte', detalhe?.observacao),
+    registro?.tipo === 'obito' ? '' : recordDetailRow('Observações', registro?.observacoes),
+  ].join('');
+
+  const attachments = (anexos || []).map(recordAttachmentHtml).join('');
+
+  body.innerHTML = `
+    <div class="mobile-sheet__block">
+      <h3>Resumo</h3>
+      <p>${escapeHtml(quantidade)} ${quantidade === 1 ? 'animal' : 'animais'} em ${escapeHtml(formatDate(registro?.data_registro))}.</p>
+    </div>
+    ${
+      detailRows
+        ? `<div class="mobile-sheet__section"><h3>Detalhes do evento</h3>${detailRows}</div>`
+        : '<div class="mobile-state">Sem detalhes adicionais.</div>'
+    }
+    ${
+      attachments
+        ? `<div class="mobile-sheet__block"><h3>Evidências e anexos</h3>${attachments}</div>`
+        : '<div class="mobile-sheet__block"><h3>Evidências e anexos</h3><p>Nenhum anexo adicional neste registro.</p></div>'
+    }
+  `;
+}
+
 async function openRecordDetail(recordId) {
   const sheet = document.querySelector('[data-record-detail]');
   const title = document.querySelector('[data-record-detail-title]');
@@ -1021,6 +1168,12 @@ async function openRecordDetail(recordId) {
   body.innerHTML = '<div class="mobile-state">Buscando detalhes do registro...</div>';
 
   try {
+    const pendingDetail = await getPendingRecordDetail(recordId);
+    if (pendingDetail) {
+      renderPendingRecordDetail(pendingDetail, title, chips, body);
+      return;
+    }
+
     const resposta = await apiFetch(`${ENDPOINTS.registros}/${recordId}/detalhes`);
     const { registro, detalhe, anexos } = resposta.dados || {};
     const meta = recordTypeMeta[registro?.tipo] || recordTypeMeta.nascimento;
@@ -1061,6 +1214,19 @@ async function openRecordDetail(recordId) {
       }
     `;
   } catch (error) {
+    const localRecord = recordsState.find((record) => (
+      String(record.id) === String(recordId) ||
+      String(record.client_uuid) === String(recordId)
+    ));
+
+    if (localRecord) {
+      renderPendingRecordDetail(buildLocalRecordDetail({
+        ...localRecord,
+        client_uuid: localRecord.client_uuid || localRecord.id,
+      }), title, chips, body);
+      return;
+    }
+
     title.textContent = 'Registro';
     body.innerHTML = `<div class="mobile-state mobile-state--error">${escapeHtml(getErrorMessage(error, 'Erro ao carregar detalhes.'))}</div>`;
   }
@@ -1269,9 +1435,13 @@ async function loadCapatazData() {
   tasksState = tasksResponse.dados || [];
   // GET /api/registros nao filtra por retiro; o recorte e feito aqui ate o
   // endpoint ganhar esse parametro (melhoria mapeada para o backend).
-  recordsState = (recordsResponse.dados || []).filter((record) => (
+  const serverRecords = (recordsResponse.dados || []).filter((record) => (
     !retiroId || String(record.retiro_id) === String(retiroId)
   ));
+  const pendingRecords = await getPendingOfflineRecords();
+  recordsState = mergePendingRecords(serverRecords, pendingRecords.filter((record) => (
+    !retiroId || String(record.retiro_id) === String(retiroId)
+  )));
 
   const pendingFirst = [...tasksState].sort((a, b) => {
     const aDone = a.status_tarefa === 'concluida' ? 1 : 0;
@@ -2693,20 +2863,16 @@ document.querySelectorAll('[data-logout]').forEach((button) => {
 });
 
 window.addEventListener('online', () => {
-  setOnlineState(true);
   syncOnlineState().catch(() => {});
 });
 window.addEventListener('offline', () => {
-  syncOnlineState().catch(() => {});
+  setOnlineState(false);
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     syncOnlineState().catch(() => {});
   }
 });
-window.setInterval(() => {
-  syncOnlineState().catch(() => {});
-}, 20000);
 window.addEventListener('pecsync:sync-complete', async () => {
   syncErrorMessage = null;
   setPendingSyncCount(0);
@@ -2756,6 +2922,7 @@ updateUserHeader();
 updateProfileDetails();
 updateNetworkStatus();
 syncOnlineState().catch(() => {});
+scheduleConnectivityPolling();
 updateNotificationCenter();
 setupTopbarPanels();
 setupProfilePhoto();
@@ -2815,3 +2982,4 @@ if (role === 'infra') {
     });
   }
 }
+

@@ -5,7 +5,7 @@
 //   3. Sincronizar a fila quando houver conexão
 
 const CACHE_PREFIX = 'pecsync-';
-const CACHE_NAME = 'pecsync-v50';
+const CACHE_NAME = 'pecsync-v55';
 
 // Assets do shell do capataz — carregados no install para funcionar offline.
 // Falhas individuais (arquivo ainda não existente) são ignoradas via allSettled.
@@ -80,6 +80,7 @@ function isCacheableApiGet(pathname) {
     pathname === '/api/tarefas' ||
     pathname === '/api/registros' ||
     pathname === '/api/chamados' ||
+    pathname === '/api/retiros' ||
     /^\/api\/chamados\/[^/]+$/.test(pathname)
   );
 }
@@ -88,7 +89,8 @@ function isApiCollectionGet(pathname) {
   return (
     pathname === '/api/tarefas' ||
     pathname === '/api/registros' ||
-    pathname === '/api/chamados'
+    pathname === '/api/chamados' ||
+    pathname === '/api/retiros'
   );
 }
 
@@ -177,7 +179,7 @@ async function removerDaFila(uuids) {
 }
 
 async function atualizarAutorizacaoFila(previousAuthorization, authorization) {
-  if (!previousAuthorization || !authorization) {
+  if (!authorization) {
     return;
   }
 
@@ -189,7 +191,11 @@ async function atualizarAutorizacaoFila(previousAuthorization, authorization) {
 
     request.onsuccess = () => {
       request.result
-        .filter((item) => item.authorization === previousAuthorization)
+        .filter((item) => (
+          previousAuthorization
+            ? item.authorization === previousAuthorization || !item.authorization
+            : !item.authorization
+        ))
         .forEach((item) => store.put({ ...item, authorization }));
     };
     request.onerror = () => reject(request.error);
@@ -219,7 +225,7 @@ async function notificarErroSync(message) {
 
 async function verificarConexao() {
   try {
-    const response = await fetch(`/api?__pwa_probe=${Date.now()}`, {
+    const response = await fetch(`/api/health?__pwa_probe=${Date.now()}`, {
       method: 'HEAD',
       cache: 'no-store',
     });
@@ -335,6 +341,9 @@ async function enfileirarMutacaoOffline(request, route, url) {
   const payload = await request.json();
   if (!payload.client_uuid) {
     payload.client_uuid = crypto.randomUUID();
+  }
+  if (route.resource === 'registros') {
+    payload.sincronizado = false;
   }
 
   await enfileirar({

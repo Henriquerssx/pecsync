@@ -57,6 +57,29 @@ export class TarefasController {
   ): Promise<void> => {
     try {
       const { id } = request.params;
+      const usuario = (request.user as any) ?? {};
+      const nivel = typeof usuario.nivel === 'object'
+        ? usuario.nivel?.nome
+        : usuario.nivel;
+
+      if (nivel === 'capataz') {
+        const camposRecebidos = Object.keys(request.body);
+        const atualizaApenasStatus = camposRecebidos.length === 1 && request.body.status_tarefa !== undefined;
+
+        if (!atualizaApenasStatus) {
+          reply.status(403).send({ erro: 'Capataz pode atualizar apenas o status da tarefa.' });
+          return;
+        }
+
+        const tarefa = await this.service.buscarTarefaPorId(id);
+        const retiroUsuario = usuario.retiro_id ?? usuario.retiroId ?? null;
+
+        if (!retiroUsuario || String(tarefa.retiro_id) !== String(retiroUsuario)) {
+          reply.status(403).send({ erro: 'Acesso negado' });
+          return;
+        }
+      }
+
       const resultado = await this.service.atualizarTarefa(id, request.body);
       reply.status(200).send({
         mensagem: 'Tarefa atualizada com sucesso.',

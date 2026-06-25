@@ -76,6 +76,7 @@ typings/
 
 # Anexos enviados pelos usuários (evidências, áudios) — não versionar mídia
 src/public/uploads/
+src/frontend/public/uploads/
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

@@ -174,7 +174,7 @@ export function tarefasRoutes(service: TarefasService): FastifyPluginAsync {
 
     fastify.put<{ Params: { id: string }; Body: AtualizarTarefaPayload }>(
       '/api/tarefas/:id',
-      { schema: atualizarTarefaSchema, preHandler: [autenticarJwt, exigirPerfis('supervisor')] },
+      { schema: atualizarTarefaSchema, preHandler: [autenticarJwt, exigirPerfis('supervisor', 'capataz')] },
       controller.atualizarTarefaController,
     );
 

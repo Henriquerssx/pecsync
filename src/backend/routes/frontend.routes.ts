@@ -159,6 +159,10 @@ export const frontendRoutes: FastifyPluginAsync = async (fastify: FastifyInstanc
     });
   });
 
+  fastify.get('/api/health', async (_request, reply) => {
+    return reply.send({ ok: true });
+  });
+
   fastify.get('/login', async (_request, reply) => {
     return reply.view('auth/login.ejs', {
       title: 'PecSync - Login',
