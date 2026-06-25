@@ -4,11 +4,13 @@ services:
     env: node
     plan: free
     rootDir: src
-    buildCommand: npm install && npm run build
+    buildCommand: npm ci && npm run build
     startCommand: npm start
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: 22.17.1
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
